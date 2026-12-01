@@ -1,0 +1,28 @@
+during IPA pass: analyzer
+t.c:8:1: internal compiler error: in get_bit_vector_from_svalue, at analyzer/symbolic-bit-vectors.cc:2615
+    8 | }
+      | ^
+0x2c8fbdb internal_error(char const*, ...)
+	gcc/diagnostic-global-context.cc:787
+0xcd13e4 fancy_abort(char const*, int, char const*)
+	gcc/diagnostics/context.cc:1813
+0xa29753 ana::symbolic::bit_vector_manager::get_bit_vector_from_svalue(ana::svalue const&)
+	gcc/analyzer/symbolic-bit-vectors.cc:2615
+0x1a08100 ana::region_model::set_value(ana::region const*, ana::svalue const*, ana::region_model_context*)
+	gcc/analyzer/region-model.cc:3950
+0x1a0a385 ana::region_model::push_frame(function const&, gcall const*, vec<ana::svalue const*, va_heap, vl_ptr> const*, ana::region_model_context*)
+	gcc/analyzer/region-model.cc:6143
+0x1a0a55a ana::region_model::update_for_gcall(gcall const&, ana::region_model_context*, function*)
+	gcc/analyzer/region-model.cc:5993
+0x19ace8a ana::interprocedural_call::update_model(ana::region_model*, ana::exploded_edge const*, ana::region_model_context*) const
+	gcc/analyzer/engine.cc:1686
+0x19b0ed9 ana::feasibility_state::maybe_update_for_edge(ana::logger*, ana::exploded_edge const*, ana::region_model_context*, std::unique_ptr<ana::rejected_constraint, std::default_delete<ana::rejected_constraint> >*)
+	gcc/analyzer/engine.cc:4062
+0x2b1c093 ana::epath_finder::process_worklist_item(...) const
+	gcc/analyzer/diagnostic-manager.cc:530
+0x2b1ca73 ana::epath_finder::explore_feasible_paths(ana::exploded_node const*, ana::pending_diagnostic const&, char const*, unsigned int)
+	gcc/analyzer/diagnostic-manager.cc:446
+0x2b1d409 ana::saved_diagnostic::calc_best_epath(ana::epath_finder*)
+	gcc/analyzer/diagnostic-manager.cc:854
+0x2b1e9cc ana::diagnostic_manager::emit_saved_diagnostics(ana::exploded_graph const&)
+	gcc/analyzer/diagnostic-manager.cc:1526

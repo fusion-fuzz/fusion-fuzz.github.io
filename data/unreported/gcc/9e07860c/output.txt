@@ -1,0 +1,22 @@
+$ gcc -O2 -c t.c
+during GIMPLE pass: cddce
+t.c: In function 'f':
+t.c:7:1: internal compiler error: in tree_to_uhwi, at tree.cc:6868
+    7 | }
+      | ^
+0x2c8fbdb internal_error(char const*, ...)
+	gcc/diagnostic-global-context.cc:787
+0xcd13e4 fancy_abort(char const*, int, char const*)
+	gcc/diagnostics/context.cc:1813
+0x9e9f46 tree_to_uhwi(tree_node const*)
+	gcc/tree.cc:6868
+0x9e9f46 tree_to_uhwi(tree_node const*)
+	gcc/tree.cc:6866
+0x165e15a mark_stmt_if_obviously_necessary
+	gcc/tree-ssa-dce.cc:448
+0x165e15a find_obviously_necessary_stmts
+	gcc/tree-ssa-dce.cc:626
+0x165e15a perform_tree_ssa_dce
+	gcc/tree-ssa-dce.cc:2060
+0x165e479 execute_dce
+	gcc/tree-ssa-dce.cc:2142

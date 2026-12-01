@@ -1,0 +1,27 @@
+$ gcc -fopenmp -c t.c
+t.c: In function 'f':
+t.c:6:11: internal compiler error: tree check: expected tree that contains 'decl minimal' structure, have 'mem_ref' in splay_tree_compare_decl_uid, at gimplify.cc:506
+    6 |   #pragma omp simd reduction (inscan, +: a)
+      |           ^~~
+0x2c8fbdb internal_error(char const*, ...)
+	gcc/diagnostic-global-context.cc:787
+0x9e8bd9 tree_contains_struct_check_failed(tree_node const*, tree_node_structure_enum, char const*, int, char const*)
+	gcc/tree.cc:9568
+0x8c0936 contains_struct_check(tree_node*, tree_node_structure_enum, char const*, int, char const*)
+	gcc/tree.h:4209
+0x8c0936 splay_tree_compare_decl_uid
+	gcc/gimplify.cc:506
+0x2dcd0ce splay_tree_splay
+	libiberty/splay-tree.c:151
+0x2dcd5ba splay_tree_splay
+	libiberty/splay-tree.c:466
+0x2dcd5ba splay_tree_lookup
+	libiberty/splay-tree.c:467
+0x1156e98 gimplify_adjust_omp_clauses
+	gcc/gimplify.cc:16340
+0x115e2cc gimplify_omp_for
+	gcc/gimplify.cc:18014
+0x114598b gimplify_expr(tree_node**, gimple**, gimple**, bool (*)(tree_node*), int)
+	gcc/gimplify.cc:21059
+0x114850a gimplify_stmt(tree_node**, gimple**)
+	gcc/gimplify.cc:8592

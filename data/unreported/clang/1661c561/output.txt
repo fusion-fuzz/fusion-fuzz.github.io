@@ -1,0 +1,17 @@
+clang: llvm/lib/CodeGen/SelectionDAG/LegalizeIntegerTypes.cpp:4499: void llvm::DAGTypeLegalizer::ExpandIntRes_FP_TO_XINT(llvm::SDNode*, llvm::SDValue&, llvm::SDValue&): Assertion `LC != RTLIB::UNKNOWN_LIBCALL && "Unexpected fp-to-xint conversion!"' failed.
+Stack dump:
+0.	Program arguments: clang -frounding-math <source>
+1.	<eof> parser at end of file
+2.	Code generation
+3.	Running pass 'Function Pass Manager' on module '<source>'.
+4.	Running pass 'X86 DAG->DAG Instruction Selection' on function '@f'
+#10 llvm::DAGTypeLegalizer::ExpandIntRes_FP_TO_XINT(llvm::SDNode*, llvm::SDValue&, llvm::SDValue&)
+#11 llvm::DAGTypeLegalizer::ExpandIntegerResult(llvm::SDNode*, unsigned int)
+#12 llvm::DAGTypeLegalizer::run()
+#13 llvm::SelectionDAG::LegalizeTypes()
+#14 llvm::SelectionDAGISel::CodeGenAndEmitDAG()
+#15 llvm::SelectionDAGISel::SelectAllBasicBlocks(llvm::Function const&)
+#16 llvm::SelectionDAGISel::runOnMachineFunction(llvm::MachineFunction&)
+#17 (anonymous namespace)::X86DAGToDAGISel::runOnMachineFunction(llvm::MachineFunction&)
+#18 llvm::SelectionDAGISelLegacy::runOnMachineFunction(llvm::MachineFunction&)
+#19 llvm::MachineFunctionPass::runOnFunction(llvm::Function&)

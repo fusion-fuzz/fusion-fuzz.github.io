@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fusion-Fuzz Bugs</title>
-<meta name="description" content="1,872 bugs found by Fusion-Fuzz in compilers and language runtimes.">
+<meta name="description" content="1,889 bugs found by Fusion-Fuzz in compilers and language runtimes.">
 <style>
 :root {
   --bg: #ffffff; --fg: #1f2328; --muted: #656d76; --line: #d8dee4; --soft: #f6f8fa; --hover: #f3f5f7;
@@ -97,9 +97,9 @@ footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
 <aside class="note"><b>Note.</b> We do not report most bugs from Dec. 2026 due to the growing bug flooding problem, and we show found bugs in this tracker. Many bugs found by Fusion-Fuzz have not been reported yet (<a href="#bugs" data-show="unreported">marked Unreported</a>). It is known that they are mixed with false alarms and duplicate bugs. We appreciate any effort to filter, validate, report, and fix true and important bugs to the corresponding vendors for more robust programming language implementations. <a href="https://github.com/fusion-fuzz/fusion-fuzz">Fusion-Fuzz</a>.</aside>
 
 <section class="stats">
-<div><b>1,872</b><span>Bugs</span></div>
+<div><b>1,889</b><span>Bugs</span></div>
 <div><b>498</b><span>Reported</span></div>
-<div><b>257</b><span>Fixed</span></div>
+<div><b>260</b><span>Fixed</span></div>
 <div><b>146</b><span>Confirmed</span></div>
 </section>
 
@@ -107,22 +107,22 @@ footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
 <table id="ptable">
 <thead><tr><th>Project</th><th>Bugs</th><th>Reported</th><th>Fixed</th><th>Confirmed</th><th>Unreported</th></tr></thead>
 <tbody>
-<tr data-p="Clang"><td><a href="#bugs">Clang</a></td><td>485</td><td>59</td><td>16</td><td>35</td><td>426</td></tr>
+<tr data-p="Clang"><td><a href="#bugs">Clang</a></td><td>489</td><td>59</td><td>16</td><td>35</td><td>430</td></tr>
+<tr data-p="GCC"><td><a href="#bugs">GCC</a></td><td>239</td><td>59</td><td>7</td><td>19</td><td>180</td></tr>
 <tr data-p="XLA"><td><a href="#bugs">XLA</a></td><td>234</td><td>19</td><td>12</td><td>6</td><td>215</td></tr>
-<tr data-p="GCC"><td><a href="#bugs">GCC</a></td><td>231</td><td>59</td><td>7</td><td>19</td><td>172</td></tr>
-<tr data-p="LFortran"><td><a href="#bugs">LFortran</a></td><td>192</td><td>23</td><td>17</td><td>3</td><td>169</td></tr>
+<tr data-p="LFortran"><td><a href="#bugs">LFortran</a></td><td>194</td><td>23</td><td>17</td><td>3</td><td>171</td></tr>
 <tr data-p="Swift"><td><a href="#bugs">Swift</a></td><td>148</td><td>51</td><td>18</td><td>12</td><td>97</td></tr>
-<tr data-p="PHP"><td><a href="#bugs">PHP</a></td><td>112</td><td>75</td><td>56</td><td>14</td><td>37</td></tr>
-<tr data-p="Rust"><td><a href="#bugs">Rust</a></td><td>102</td><td>11</td><td>7</td><td>2</td><td>91</td></tr>
+<tr data-p="PHP"><td><a href="#bugs">PHP</a></td><td>112</td><td>75</td><td>58</td><td>14</td><td>37</td></tr>
+<tr data-p="Rust"><td><a href="#bugs">Rust</a></td><td>105</td><td>11</td><td>7</td><td>2</td><td>94</td></tr>
 <tr data-p="Flang"><td><a href="#bugs">Flang</a></td><td>90</td><td>38</td><td>10</td><td>19</td><td>52</td></tr>
-<tr data-p="MLIR"><td><a href="#bugs">MLIR</a></td><td>63</td><td>41</td><td>30</td><td>7</td><td>22</td></tr>
+<tr data-p="MLIR"><td><a href="#bugs">MLIR</a></td><td>63</td><td>41</td><td>30</td><td>8</td><td>22</td></tr>
 <tr data-p="CPython"><td><a href="#bugs">CPython</a></td><td>59</td><td>53</td><td>40</td><td>13</td><td>6</td></tr>
 <tr data-p="Triton"><td><a href="#bugs">Triton</a></td><td>24</td><td>7</td><td>7</td><td>0</td><td>17</td></tr>
 <tr data-p="Go"><td><a href="#bugs">Go</a></td><td>22</td><td>10</td><td>9</td><td>1</td><td>12</td></tr>
 <tr data-p="GHC"><td><a href="#bugs">GHC</a></td><td>16</td><td>3</td><td>2</td><td>0</td><td>13</td></tr>
 <tr data-p="TVM"><td><a href="#bugs">TVM</a></td><td>14</td><td>10</td><td>2</td><td>3</td><td>4</td></tr>
 <tr data-p="Julia"><td><a href="#bugs">Julia</a></td><td>13</td><td>2</td><td>2</td><td>0</td><td>11</td></tr>
-<tr data-p="TypeScript"><td><a href="#bugs">TypeScript</a></td><td>12</td><td>11</td><td>7</td><td>4</td><td>1</td></tr>
+<tr data-p="TypeScript"><td><a href="#bugs">TypeScript</a></td><td>12</td><td>11</td><td>8</td><td>3</td><td>1</td></tr>
 <tr data-p="Lean"><td><a href="#bugs">Lean</a></td><td>11</td><td>4</td><td>1</td><td>1</td><td>7</td></tr>
 <tr data-p="Naga"><td><a href="#bugs">Naga</a></td><td>10</td><td>9</td><td>3</td><td>5</td><td>1</td></tr>
 <tr data-p="Ruby"><td><a href="#bugs">Ruby</a></td><td>10</td><td>9</td><td>9</td><td>0</td><td>1</td></tr>
@@ -137,13 +137,13 @@ footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
 <div class="tools">
 <input id="q" type="search" placeholder="Search title, issue number or ID" aria-label="Search">
 <select id="fp" aria-label="Project"><option value="">All projects</option>
-<option value="Clang">Clang (485)</option>
+<option value="Clang">Clang (489)</option>
+<option value="GCC">GCC (239)</option>
 <option value="XLA">XLA (234)</option>
-<option value="GCC">GCC (231)</option>
-<option value="LFortran">LFortran (192)</option>
+<option value="LFortran">LFortran (194)</option>
 <option value="Swift">Swift (148)</option>
 <option value="PHP">PHP (112)</option>
-<option value="Rust">Rust (102)</option>
+<option value="Rust">Rust (105)</option>
 <option value="Flang">Flang (90)</option>
 <option value="MLIR">MLIR (63)</option>
 <option value="CPython">CPython (59)</option>
@@ -162,14 +162,82 @@ footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
 <option value="R">R (3)</option>
 </select>
 <select id="fs" aria-label="Status"><option value="">All statuses</option>
-<option value="reported">Reported (498)</option><option value="fixed">Fixed (257)</option><option value="confirmed">Confirmed (146)</option><option value="open">Open (95)</option><option value="unreported">Unreported (1374)</option>
+<option value="reported">Reported (498)</option><option value="fixed">Fixed (260)</option><option value="confirmed">Confirmed (146)</option><option value="open">Open (92)</option><option value="unreported">Unreported (1391)</option>
 </select>
-<span class="count" id="count">1,872 bugs</span>
+<span class="count" id="count">1,889 bugs</span>
 </div>
 <div class="list" id="list">
+<details class="bug" id="clang-b08eb182" data-p="Clang" data-s="unreported" data-q="clang  clang-b08eb182 [clang] assertion `maybeodruseexprs.empty() &amp;&amp; &quot;leftover expressions for odr-use checking&quot;&#x27; failed with a const int used in an ms-style __asm block" data-dir="data/unreported/clang/b08eb182" data-files="{&quot;reproducer&quot;: &quot;reproducer.cpp&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="cpp">
+<summary><span class="st st-unreported">Unreported</span><span class="pj">Clang</span><span class="tt">[clang] Assertion `MaybeODRUseExprs.empty() &amp;&amp; &quot;Leftover expressions for odr-use checking&quot;&#x27; failed with a const int used in an MS-style __asm block</span><span class="dt">2026-12-01</span></summary>
+<div class="det"><p class="meta"><span>Not reported yet</span><span>Found 2026-12-01</span><span>Files: <a href="data/unreported/clang/b08eb182/reproducer.cpp">reproducer.cpp</a> · <a href="data/unreported/clang/b08eb182/command.txt">command.txt</a> · <a href="data/unreported/clang/b08eb182/output.txt">output.txt</a></span></p><div class="slot"></div></div>
+</details>
+<details class="bug" id="rust-40a2ef74" data-p="Rust" data-s="unreported" data-q="rust  rust-40a2ef74 ice: `not implemented` in `assemble_alias_bound_candidates_recur` for a `view_type!` (`ty::view`) self type under the next solver" data-dir="data/unreported/rust/40a2ef74" data-files="{&quot;reproducer&quot;: &quot;reproducer.rs&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="rust">
+<summary><span class="st st-unreported">Unreported</span><span class="pj">Rust</span><span class="tt">ICE: `not implemented` in `assemble_alias_bound_candidates_recur` for a `view_type!` (`ty::View`) self type under the next solver</span><span class="dt">2026-11-30</span></summary>
+<div class="det"><p class="meta"><span>Not reported yet</span><span>Found 2026-11-30</span><span>Files: <a href="data/unreported/rust/40a2ef74/reproducer.rs">reproducer.rs</a> · <a href="data/unreported/rust/40a2ef74/command.txt">command.txt</a> · <a href="data/unreported/rust/40a2ef74/output.txt">output.txt</a></span></p><div class="slot"></div></div>
+</details>
+<details class="bug" id="rust-224d2077" data-p="Rust" data-s="unreported" data-q="rust  rust-224d2077 ice: `dereferencing i32` in `hook_special_const_fn` for a 2015/2018 `panic!(123)` in a const with `-zunleash-the-miri-inside-of-you`" data-dir="data/unreported/rust/224d2077" data-files="{&quot;reproducer&quot;: &quot;reproducer.rs&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="rust">
+<summary><span class="st st-unreported">Unreported</span><span class="pj">Rust</span><span class="tt">ICE: `dereferencing i32` in `hook_special_const_fn` for a 2015/2018 `panic!(123)` in a const with `-Zunleash-the-miri-inside-of-you`</span><span class="dt">2026-11-30</span></summary>
+<div class="det"><p class="meta"><span>Not reported yet</span><span>Found 2026-11-30</span><span>Files: <a href="data/unreported/rust/224d2077/reproducer.rs">reproducer.rs</a> · <a href="data/unreported/rust/224d2077/command.txt">command.txt</a> · <a href="data/unreported/rust/224d2077/output.txt">output.txt</a></span></p><div class="slot"></div></div>
+</details>
+<details class="bug" id="lfortran-fce12162" data-p="LFortran" data-s="unreported" data-q="lfortran  lfortran-fce12162 reference `c()` to a character name declared only by a type statement builds a stringitem with an uninitialized index (segfault in asr_verify)" data-dir="data/unreported/lfortran/fce12162" data-files="{&quot;reproducer&quot;: &quot;reproducer.f90&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="fortran">
+<summary><span class="st st-unreported">Unreported</span><span class="pj">LFortran</span><span class="tt">Reference `c()` to a CHARACTER name declared only by a type statement builds a StringItem with an uninitialized index (segfault in asr_verify)</span><span class="dt">2026-11-30</span></summary>
+<div class="det"><p class="meta"><span>Not reported yet</span><span>Found 2026-11-30</span><span>Files: <a href="data/unreported/lfortran/fce12162/reproducer.f90">reproducer.f90</a> · <a href="data/unreported/lfortran/fce12162/command.txt">command.txt</a> · <a href="data/unreported/lfortran/fce12162/output.txt">output.txt</a></span></p><div class="slot"></div></div>
+</details>
+<details class="bug" id="gcc-c02b647c" data-p="GCC" data-s="unreported" data-q="gcc  gcc-c02b647c [17 regression] ice in merge_decls, at c/c-decl.cc:3146 with an auto redeclaration of a nested function after its definition" data-dir="data/unreported/gcc/c02b647c" data-files="{&quot;reproducer&quot;: &quot;reproducer.c&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="c">
+<summary><span class="st st-unreported">Unreported</span><span class="pj">GCC</span><span class="tt">[17 Regression] ICE in merge_decls, at c/c-decl.cc:3146 with an auto redeclaration of a nested function after its definition</span><span class="dt">2026-11-30</span></summary>
+<div class="det"><p class="meta"><span>Not reported yet</span><span>Found 2026-11-30</span><span>Files: <a href="data/unreported/gcc/c02b647c/reproducer.c">reproducer.c</a> · <a href="data/unreported/gcc/c02b647c/output.txt">output.txt</a></span></p><div class="slot"></div></div>
+</details>
+<details class="bug" id="gcc-b3ab66bb" data-p="GCC" data-s="unreported" data-q="gcc  gcc-b3ab66bb ice in get_class_binding_direct, at cp/name-lookup.cc:1977 with ctad through an alias template whose target is a template template parameter" data-dir="data/unreported/gcc/b3ab66bb" data-files="{&quot;reproducer&quot;: &quot;reproducer.cc&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="cpp">
+<summary><span class="st st-unreported">Unreported</span><span class="pj">GCC</span><span class="tt">ICE in get_class_binding_direct, at cp/name-lookup.cc:1977 with CTAD through an alias template whose target is a template template parameter</span><span class="dt">2026-11-30</span></summary>
+<div class="det"><p class="meta"><span>Not reported yet</span><span>Found 2026-11-30</span><span>Files: <a href="data/unreported/gcc/b3ab66bb/reproducer.cc">reproducer.cc</a> · <a href="data/unreported/gcc/b3ab66bb/command.txt">command.txt</a> · <a href="data/unreported/gcc/b3ab66bb/output.txt">output.txt</a></span></p><div class="slot"></div></div>
+</details>
+<details class="bug" id="gcc-73a3e025" data-p="GCC" data-s="unreported" data-q="gcc  gcc-73a3e025 [17 regression] ice in tsubst_expr, at cp/pt.cc:23729 with #pragma gcc unroll on a trivially infinite loop in a template" data-dir="data/unreported/gcc/73a3e025" data-files="{&quot;reproducer&quot;: &quot;reproducer.cc&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="cpp">
+<summary><span class="st st-unreported">Unreported</span><span class="pj">GCC</span><span class="tt">[17 Regression] ICE in tsubst_expr, at cp/pt.cc:23729 with #pragma GCC unroll on a trivially infinite loop in a template</span><span class="dt">2026-11-30</span></summary>
+<div class="det"><p class="meta"><span>Not reported yet</span><span>Found 2026-11-30</span><span>Files: <a href="data/unreported/gcc/73a3e025/reproducer.cc">reproducer.cc</a> · <a href="data/unreported/gcc/73a3e025/command.txt">command.txt</a> · <a href="data/unreported/gcc/73a3e025/output.txt">output.txt</a></span></p><div class="slot"></div></div>
+</details>
+<details class="bug" id="gcc-31f26117" data-p="GCC" data-s="unreported" data-q="gcc  gcc-31f26117 ice: tree check: expected tree that contains &#x27;decl minimal&#x27; structure, have &#x27;mem_ref&#x27; in splay_tree_compare_decl_uid, at gimplify.cc:506 with an inscan reduction on a whole array" data-dir="data/unreported/gcc/31f26117" data-files="{&quot;reproducer&quot;: &quot;reproducer.c&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="c">
+<summary><span class="st st-unreported">Unreported</span><span class="pj">GCC</span><span class="tt">ICE: tree check: expected tree that contains &#x27;decl minimal&#x27; structure, have &#x27;mem_ref&#x27; in splay_tree_compare_decl_uid, at gimplify.cc:506 with an inscan reduction on a whole array</span><span class="dt">2026-11-30</span></summary>
+<div class="det"><p class="meta"><span>Not reported yet</span><span>Found 2026-11-30</span><span>Files: <a href="data/unreported/gcc/31f26117/reproducer.c">reproducer.c</a> · <a href="data/unreported/gcc/31f26117/command.txt">command.txt</a> · <a href="data/unreported/gcc/31f26117/output.txt">output.txt</a></span></p><div class="slot"></div></div>
+</details>
+<details class="bug" id="clang-21aef91b" data-p="Clang" data-s="unreported" data-q="clang  clang-21aef91b [arm] assertion `ops.size() == functy-&gt;getnumparams() &amp;&amp; &quot;argument count does not match the function type&quot;&#x27; failed in getdivremarglist for armv7-pc-win32-macho" data-dir="data/unreported/clang/21aef91b" data-files="{&quot;reproducer&quot;: &quot;reproducer.c&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="c">
+<summary><span class="st st-unreported">Unreported</span><span class="pj">Clang</span><span class="tt">[ARM] Assertion `Ops.size() == FuncTy-&gt;getNumParams() &amp;&amp; &quot;argument count does not match the function type&quot;&#x27; failed in getDivRemArgList for armv7-pc-win32-macho</span><span class="dt">2026-11-30</span></summary>
+<div class="det"><p class="meta"><span>Not reported yet</span><span>Found 2026-11-30</span><span>Files: <a href="data/unreported/clang/21aef91b/reproducer.c">reproducer.c</a> · <a href="data/unreported/clang/21aef91b/command.txt">command.txt</a> · <a href="data/unreported/clang/21aef91b/output.txt">output.txt</a></span></p><div class="slot"></div></div>
+</details>
+<details class="bug" id="clang-1661c561" data-p="Clang" data-s="unreported" data-q="clang  clang-1661c561 [clang] assertion `lc != rtlib::unknown_libcall &amp;&amp; &quot;unexpected fp-to-xint conversion!&quot;&#x27; failed converting double to _bitint(256) with -frounding-math" data-dir="data/unreported/clang/1661c561" data-files="{&quot;reproducer&quot;: &quot;reproducer.c&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="c">
+<summary><span class="st st-unreported">Unreported</span><span class="pj">Clang</span><span class="tt">[clang] Assertion `LC != RTLIB::UNKNOWN_LIBCALL &amp;&amp; &quot;Unexpected fp-to-xint conversion!&quot;&#x27; failed converting double to _BitInt(256) with -frounding-math</span><span class="dt">2026-11-30</span></summary>
+<div class="det"><p class="meta"><span>Not reported yet</span><span>Found 2026-11-30</span><span>Files: <a href="data/unreported/clang/1661c561/reproducer.c">reproducer.c</a> · <a href="data/unreported/clang/1661c561/command.txt">command.txt</a> · <a href="data/unreported/clang/1661c561/output.txt">output.txt</a></span></p><div class="slot"></div></div>
+</details>
+<details class="bug" id="rust-99a2668b" data-p="Rust" data-s="unreported" data-q="rust  rust-99a2668b ice: `this should have reported a [const] error in hir` with `-zunleash-the-miri-inside-of-you` for a non-const trait method call in a `const fn`" data-dir="data/unreported/rust/99a2668b" data-files="{&quot;reproducer&quot;: &quot;reproducer.rs&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="rust">
+<summary><span class="st st-unreported">Unreported</span><span class="pj">Rust</span><span class="tt">ICE: `this should have reported a [const] error in HIR` with `-Zunleash-the-miri-inside-of-you` for a non-const trait method call in a `const fn`</span><span class="dt">2026-11-28</span></summary>
+<div class="det"><p class="meta"><span>Not reported yet</span><span>Found 2026-11-28</span><span>Files: <a href="data/unreported/rust/99a2668b/reproducer.rs">reproducer.rs</a> · <a href="data/unreported/rust/99a2668b/command.txt">command.txt</a> · <a href="data/unreported/rust/99a2668b/output.txt">output.txt</a></span></p><div class="slot"></div></div>
+</details>
+<details class="bug" id="lfortran-9a604f84" data-p="LFortran" data-s="unreported" data-q="lfortran  lfortran-9a604f84 len accepts an invalid kind &gt;= 1000: `len(c, 1000)` emits an `i8000`, and `len(c, 2147483647)` overflows `kind * 8` in visit_stringlen" data-dir="data/unreported/lfortran/9a604f84" data-files="{&quot;reproducer&quot;: &quot;reproducer.f90&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="fortran">
+<summary><span class="st st-unreported">Unreported</span><span class="pj">LFortran</span><span class="tt">LEN accepts an invalid KIND &gt;= 1000: `len(c, 1000)` emits an `i8000`, and `len(c, 2147483647)` overflows `kind * 8` in visit_StringLen</span><span class="dt">2026-11-28</span></summary>
+<div class="det"><p class="meta"><span>Not reported yet</span><span>Found 2026-11-28</span><span>Files: <a href="data/unreported/lfortran/9a604f84/reproducer.f90">reproducer.f90</a> · <a href="data/unreported/lfortran/9a604f84/command.txt">command.txt</a> · <a href="data/unreported/lfortran/9a604f84/output.txt">output.txt</a></span></p><div class="slot"></div></div>
+</details>
+<details class="bug" id="gcc-9e07860c" data-p="GCC" data-s="unreported" data-q="gcc  gcc-9e07860c [17 regression] ice in tree_to_uhwi, at tree.cc:6868 in cddce with a negative memory order in __atomic_load_n" data-dir="data/unreported/gcc/9e07860c" data-files="{&quot;reproducer&quot;: &quot;reproducer.c&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="c">
+<summary><span class="st st-unreported">Unreported</span><span class="pj">GCC</span><span class="tt">[17 Regression] ICE in tree_to_uhwi, at tree.cc:6868 in cddce with a negative memory order in __atomic_load_n</span><span class="dt">2026-11-28</span></summary>
+<div class="det"><p class="meta"><span>Not reported yet</span><span>Found 2026-11-28</span><span>Files: <a href="data/unreported/gcc/9e07860c/reproducer.c">reproducer.c</a> · <a href="data/unreported/gcc/9e07860c/command.txt">command.txt</a> · <a href="data/unreported/gcc/9e07860c/output.txt">output.txt</a></span></p><div class="slot"></div></div>
+</details>
+<details class="bug" id="gcc-83aff619" data-p="GCC" data-s="unreported" data-q="gcc  gcc-83aff619 [17 regression] ice in get_bit_vector_from_svalue, at analyzer/symbolic-bit-vectors.cc:2615 passing a variably-modified struct through varargs with -fanalyzer" data-dir="data/unreported/gcc/83aff619" data-files="{&quot;reproducer&quot;: &quot;reproducer.c&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="c">
+<summary><span class="st st-unreported">Unreported</span><span class="pj">GCC</span><span class="tt">[17 Regression] ICE in get_bit_vector_from_svalue, at analyzer/symbolic-bit-vectors.cc:2615 passing a variably-modified struct through varargs with -fanalyzer</span><span class="dt">2026-11-28</span></summary>
+<div class="det"><p class="meta"><span>Not reported yet</span><span>Found 2026-11-28</span><span>Files: <a href="data/unreported/gcc/83aff619/reproducer.c">reproducer.c</a> · <a href="data/unreported/gcc/83aff619/command.txt">command.txt</a> · <a href="data/unreported/gcc/83aff619/output.txt">output.txt</a></span></p><div class="slot"></div></div>
+</details>
+<details class="bug" id="gcc-6fbc2a11" data-p="GCC" data-s="unreported" data-q="gcc  gcc-6fbc2a11 ice: verify_gimple failed (location references block not in block tree) with #pragma gcc suppress_coverage and an assume attribute with side effects" data-dir="data/unreported/gcc/6fbc2a11" data-files="{&quot;reproducer&quot;: &quot;reproducer.c&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="c">
+<summary><span class="st st-unreported">Unreported</span><span class="pj">GCC</span><span class="tt">ICE: verify_gimple failed (location references block not in block tree) with #pragma GCC suppress_coverage and an assume attribute with side effects</span><span class="dt">2026-11-28</span></summary>
+<div class="det"><p class="meta"><span>Not reported yet</span><span>Found 2026-11-28</span><span>Files: <a href="data/unreported/gcc/6fbc2a11/reproducer.c">reproducer.c</a> · <a href="data/unreported/gcc/6fbc2a11/command.txt">command.txt</a> · <a href="data/unreported/gcc/6fbc2a11/output.txt">output.txt</a></span></p><div class="slot"></div></div>
+</details>
+<details class="bug" id="clang-10dc47fe" data-p="Clang" data-s="unreported" data-q="clang  clang-10dc47fe [clang] assertion `tax &amp;&amp; tay &amp;&amp; &quot;multiversion function without target attribute&quot;&#x27; failed in astcontext::issameentity when loading cpu_specific functions from a module" data-dir="data/unreported/clang/10dc47fe" data-files="{&quot;reproducer&quot;: &quot;reproducer.cpp&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="cpp">
+<summary><span class="st st-unreported">Unreported</span><span class="pj">Clang</span><span class="tt">[clang] Assertion `TAX &amp;&amp; TAY &amp;&amp; &quot;Multiversion Function without target attribute&quot;&#x27; failed in ASTContext::isSameEntity when loading cpu_specific functions from a module</span><span class="dt">2026-11-28</span></summary>
+<div class="det"><p class="meta"><span>Not reported yet</span><span>Found 2026-11-28</span><span>Files: <a href="data/unreported/clang/10dc47fe/reproducer.cpp">reproducer.cpp</a> · <a href="data/unreported/clang/10dc47fe/command.txt">command.txt</a> · <a href="data/unreported/clang/10dc47fe/output.txt">output.txt</a></span></p><div class="slot"></div></div>
+</details>
 <details class="bug" id="gcc-f6a4eceb" data-p="GCC" data-s="unreported" data-q="gcc  gcc-f6a4eceb [14/15/16/17 regression] ice in cxx_eval_store_expression, at cp/constexpr.cc:9054 for a constexpr local with a virtual destructor in a function template" data-dir="data/unreported/gcc/f6a4eceb" data-files="{&quot;reproducer&quot;: &quot;reproducer.cc&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="cpp">
 <summary><span class="st st-unreported">Unreported</span><span class="pj">GCC</span><span class="tt">[14/15/16/17 Regression] ICE in cxx_eval_store_expression, at cp/constexpr.cc:9054 for a constexpr local with a virtual destructor in a function template</span><span class="dt">2026-11-26</span></summary>
 <div class="det"><p class="meta"><span>Not reported yet</span><span>Found 2026-11-26</span><span>Files: <a href="data/unreported/gcc/f6a4eceb/reproducer.cc">reproducer.cc</a> · <a href="data/unreported/gcc/f6a4eceb/command.txt">command.txt</a> · <a href="data/unreported/gcc/f6a4eceb/output.txt">output.txt</a></span></p><div class="slot"></div></div>
+</details>
+<details class="bug" id="gcc-f13e7580" data-p="GCC" data-s="unreported" data-q="gcc  gcc-f13e7580 ice in tree_to_shwi, at tree.cc:6857 with -fdump-lang-class on a class whose size in bits does not fit in a signed host_wide_int" data-dir="data/unreported/gcc/f13e7580" data-files="{&quot;reproducer&quot;: &quot;reproducer.cc&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="cpp">
+<summary><span class="st st-unreported">Unreported</span><span class="pj">GCC</span><span class="tt">ICE in tree_to_shwi, at tree.cc:6857 with -fdump-lang-class on a class whose size in bits does not fit in a signed HOST_WIDE_INT</span><span class="dt">2026-11-26</span></summary>
+<div class="det"><p class="meta"><span>Not reported yet</span><span>Found 2026-11-26</span><span>Files: <a href="data/unreported/gcc/f13e7580/reproducer.cc">reproducer.cc</a> · <a href="data/unreported/gcc/f13e7580/command.txt">command.txt</a> · <a href="data/unreported/gcc/f13e7580/output.txt">output.txt</a></span></p><div class="slot"></div></div>
 </details>
 <details class="bug" id="gcc-d39b84d8" data-p="GCC" data-s="unreported" data-q="gcc  gcc-d39b84d8 ice in emit_swap_insn, at reg-stack.cc:865 with a complex x87 asm operand after a call" data-dir="data/unreported/gcc/d39b84d8" data-files="{&quot;reproducer&quot;: &quot;reproducer.c&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="c">
 <summary><span class="st st-unreported">Unreported</span><span class="pj">GCC</span><span class="tt">ICE in emit_swap_insn, at reg-stack.cc:865 with a complex x87 asm operand after a call</span><span class="dt">2026-11-26</span></summary>
@@ -343,8 +411,8 @@ footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
 <summary><span class="st st-unreported">Unreported</span><span class="pj">PHP</span><span class="tt">UBSan: NaN -&gt; long in gdImageStringFTEx (imagettftext/imagefttext/imagettfbbox with non-finite angle)</span><span class="dt">2026-11-10</span></summary>
 <div class="det"><p class="meta"><span>Not reported yet</span><span>Found 2026-11-10</span><span>Files: <a href="data/unreported/php/f3f2f2b5/reproducer.php">reproducer.php</a> · <a href="data/unreported/php/f3f2f2b5/command.txt">command.txt</a> · <a href="data/unreported/php/f3f2f2b5/output.txt">output.txt</a></span></p><div class="slot"></div></div>
 </details>
-<details class="bug" id="php-25360" data-p="PHP" data-s="open" data-q="php php/php-src #25360 php-25360 assertion archive-&gt;refcount &gt; 0 in php_zip_archive_release when the implicit close at shutdown warns and the error handler throws" data-dir="data/php/25360" data-files="{&quot;reproducer&quot;: &quot;reproducer.php&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="php">
-<summary><span class="st st-open">Open</span><span class="pj">PHP</span><span class="tt">Assertion archive-&gt;refcount &gt; 0 in php_zip_archive_release when the implicit close at shutdown warns and the error handler throws</span><span class="dt">2026-11-10</span></summary>
+<details class="bug" id="php-25360" data-p="PHP" data-s="fixed" data-q="php php/php-src #25360 php-25360 assertion archive-&gt;refcount &gt; 0 in php_zip_archive_release when the implicit close at shutdown warns and the error handler throws" data-dir="data/php/25360" data-files="{&quot;reproducer&quot;: &quot;reproducer.php&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="php">
+<summary><span class="st st-fixed">Fixed</span><span class="pj">PHP</span><span class="tt">Assertion archive-&gt;refcount &gt; 0 in php_zip_archive_release when the implicit close at shutdown warns and the error handler throws</span><span class="dt">2026-11-10</span></summary>
 <div class="det"><p class="meta"><a href="https://github.com/php/php-src/issues/25360" rel="noopener">php/php-src #25360</a><span>Reported 2026-11-10</span><span>Files: <a href="data/php/25360/reproducer.php">reproducer.php</a> · <a href="data/php/25360/command.txt">command.txt</a> · <a href="data/php/25360/output.txt">output.txt</a></span></p><div class="slot"></div></div>
 </details>
 <details class="bug" id="php-25359" data-p="PHP" data-s="fixed" data-q="php php/php-src #25359 php-25359 tracing jit: assertion in _get_zval_ptr_tmp: tmp holds a reference after by-ref named-argument call (incomplete fix of gh-21972)" data-dir="data/php/25359" data-files="{&quot;reproducer&quot;: &quot;reproducer.php&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="php">
@@ -383,8 +451,8 @@ footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
 <summary><span class="st st-fixed">Fixed</span><span class="pj">PHP</span><span class="tt">NULL dereference in lxb_dom_document_destroy on lexbor document init failure (memory_limit)</span><span class="dt">2026-11-08</span></summary>
 <div class="det"><p class="meta"><a href="https://github.com/php/php-src/issues/25305" rel="noopener">php/php-src #25305</a><span>Reported 2026-11-08</span><span>Files: <a href="data/php/25305/reproducer.php">reproducer.php</a> · <a href="data/php/25305/command.txt">command.txt</a> · <a href="data/php/25305/output.txt">output.txt</a></span></p><div class="slot"></div></div>
 </details>
-<details class="bug" id="php-25304" data-p="PHP" data-s="open" data-q="php php/php-src #25304 php-25304 jit: segv in exception handler stub after oom inside an output-buffer callback" data-dir="data/php/25304" data-files="{&quot;reproducer&quot;: &quot;reproducer.php&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="php">
-<summary><span class="st st-open">Open</span><span class="pj">PHP</span><span class="tt">JIT: SEGV in exception handler stub after OOM inside an output-buffer callback</span><span class="dt">2026-11-08</span></summary>
+<details class="bug" id="php-25304" data-p="PHP" data-s="fixed" data-q="php php/php-src #25304 php-25304 jit: segv in exception handler stub after oom inside an output-buffer callback" data-dir="data/php/25304" data-files="{&quot;reproducer&quot;: &quot;reproducer.php&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="php">
+<summary><span class="st st-fixed">Fixed</span><span class="pj">PHP</span><span class="tt">JIT: SEGV in exception handler stub after OOM inside an output-buffer callback</span><span class="dt">2026-11-08</span></summary>
 <div class="det"><p class="meta"><a href="https://github.com/php/php-src/issues/25304" rel="noopener">php/php-src #25304</a><span>Reported 2026-11-08</span><span>Files: <a href="data/php/25304/reproducer.php">reproducer.php</a> · <a href="data/php/25304/command.txt">command.txt</a> · <a href="data/php/25304/output.txt">output.txt</a></span></p><div class="slot"></div></div>
 </details>
 <details class="bug" id="php-25303" data-p="PHP" data-s="fixed" data-q="php php/php-src #25303 php-25303 ubsan: member access within null encode in to_xml_list (soap union type error path)" data-dir="data/php/25303" data-files="{&quot;reproducer&quot;: &quot;reproducer.php&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="php">
@@ -2411,8 +2479,8 @@ footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
 <summary><span class="st st-fixed">Fixed</span><span class="pj">TypeScript</span><span class="tt">runtime error: invalid memory address or nil pointer dereference</span><span class="dt">2026-10-07</span></summary>
 <div class="det"><p class="meta"><a href="https://github.com/microsoft/TypeScript/issues/64667" rel="noopener">microsoft/TypeScript #64667</a><span>Reported 2026-10-07</span><span>Files: <a href="data/typescript/64667/reproducer.ts">reproducer.ts</a> · <a href="data/typescript/64667/command.txt">command.txt</a> · <a href="data/typescript/64667/output.txt">output.txt</a></span></p><div class="slot"></div></div>
 </details>
-<details class="bug" id="typescript-64666" data-p="TypeScript" data-s="confirmed" data-q="typescript microsoft/typescript #64666 typescript-64666 panic: diagnostic emitted without context" data-dir="data/typescript/64666" data-files="{&quot;reproducer&quot;: &quot;reproducer.ts&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="ts">
-<summary><span class="st st-confirmed">Confirmed</span><span class="pj">TypeScript</span><span class="tt">panic: Diagnostic emitted without context</span><span class="dt">2026-10-07</span></summary>
+<details class="bug" id="typescript-64666" data-p="TypeScript" data-s="fixed" data-q="typescript microsoft/typescript #64666 typescript-64666 panic: diagnostic emitted without context" data-dir="data/typescript/64666" data-files="{&quot;reproducer&quot;: &quot;reproducer.ts&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="ts">
+<summary><span class="st st-fixed">Fixed</span><span class="pj">TypeScript</span><span class="tt">panic: Diagnostic emitted without context</span><span class="dt">2026-10-07</span></summary>
 <div class="det"><p class="meta"><a href="https://github.com/microsoft/TypeScript/issues/64666" rel="noopener">microsoft/TypeScript #64666</a><span>Reported 2026-10-07</span><span>Files: <a href="data/typescript/64666/reproducer.ts">reproducer.ts</a> · <a href="data/typescript/64666/command.txt">command.txt</a> · <a href="data/typescript/64666/output.txt">output.txt</a></span></p><div class="slot"></div></div>
 </details>
 <details class="bug" id="typescript-64665" data-p="TypeScript" data-s="fixed" data-q="typescript microsoft/typescript #64665 typescript-64665 panic: debug failure. false expression: undeclared private name for property declaration." data-dir="data/typescript/64665" data-files="{&quot;reproducer&quot;: &quot;reproducer.ts&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="ts">
@@ -2447,8 +2515,8 @@ footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
 <summary><span class="st st-fixed">Fixed</span><span class="pj">Ruby</span><span class="tt">ASan UAF and Assertion Failed: gc_validate_pc:CFP_PC(cfp) &gt;= iseq_encoded: PC not set when allocating, breaking tracing</span><span class="dt">2026-10-07</span></summary>
 <div class="det"><p class="meta"><a href="https://bugs.ruby-lang.org/issues/22409" rel="noopener">ruby Bug #22409</a><span>Reported 2026-10-07</span><span>Files: <a href="data/ruby/22409/reproducer.rb">reproducer.rb</a> · <a href="data/ruby/22409/output.txt">output.txt</a></span></p><div class="slot"></div></div>
 </details>
-<details class="bug" id="mlir-229708" data-p="MLIR" data-s="open" data-q="mlir llvm/llvm-project #229708 mlir-229708 [mlir] crash when a custom op parser fails after parsing a region that defines a forward-referenced value" data-dir="data/mlir/229708" data-files="{&quot;reproducer&quot;: &quot;reproducer.mlir&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="mlir">
-<summary><span class="st st-open">Open</span><span class="pj">MLIR</span><span class="tt">[mlir] crash when a custom op parser fails after parsing a region that defines a forward-referenced value</span><span class="dt">2026-10-07</span></summary>
+<details class="bug" id="mlir-229708" data-p="MLIR" data-s="confirmed" data-q="mlir llvm/llvm-project #229708 mlir-229708 [mlir] crash when a custom op parser fails after parsing a region that defines a forward-referenced value" data-dir="data/mlir/229708" data-files="{&quot;reproducer&quot;: &quot;reproducer.mlir&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="mlir">
+<summary><span class="st st-confirmed">Confirmed</span><span class="pj">MLIR</span><span class="tt">[mlir] crash when a custom op parser fails after parsing a region that defines a forward-referenced value</span><span class="dt">2026-10-07</span></summary>
 <div class="det"><p class="meta"><a href="https://github.com/llvm/llvm-project/issues/229708" rel="noopener">llvm/llvm-project #229708</a><span>Reported 2026-10-07</span><span>Files: <a href="data/mlir/229708/reproducer.mlir">reproducer.mlir</a> · <a href="data/mlir/229708/command.txt">command.txt</a> · <a href="data/mlir/229708/output.txt">output.txt</a></span></p><div class="slot"></div></div>
 </details>
 <details class="bug" id="mlir-229706" data-p="MLIR" data-s="fixed" data-q="mlir llvm/llvm-project #229706 mlir-229706 [mlir] mlir/lib/ir/affinemap.cpp:55:59: runtime error: signed integer overflow" data-dir="data/mlir/229706" data-files="{&quot;reproducer&quot;: &quot;reproducer.mlir&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="mlir">
@@ -7661,7 +7729,7 @@ footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
 
 <footer>
 <p><b>Fixed</b>: closed upstream as completed or resolved as fixed. <b>Confirmed</b>: acknowledged by a maintainer (label, assignee, linked pull request, or developer comment). <b>Open</b>: reported, no response yet. <b>Unreported</b>: not reported yet; deduplicated by crash signature (assertion, ICE location, sanitizer report or panic site) and not checked by hand, so some may already be known upstream.</p>
-<p>Updated 2026-11-26. Machine-readable lists: <a href="data/bugs.json">data/bugs.json</a>, <a href="data/unreported.json">data/unreported.json</a>.</p>
+<p>Updated 2026-12-01. Machine-readable lists: <a href="data/bugs.json">data/bugs.json</a>, <a href="data/unreported.json">data/unreported.json</a>.</p>
 </footer>
 </div>
 <script>

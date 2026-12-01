@@ -1,0 +1,12 @@
+$ lfortran -c t.f90 -o t.o
+src/libasr/codegen/asr_to_llvm.cpp:17841:90: runtime error: signed integer overflow: 2147483647 * 8 cannot be represented in type 'int'
+    #0 in LCompilers::ASRToLLVMVisitor::visit_StringLen(LCompilers::ASR::StringLen_t const&) src/libasr/codegen/asr_to_llvm.cpp:17841
+    #1 in visit_expr_t<LCompilers::ASRToLLVMVisitor> src/libasr/../libasr/asr_base_visitor.h:178
+    #2 in LCompilers::ASR::BaseVisitor<LCompilers::ASRToLLVMVisitor>::visit_expr(LCompilers::ASR::expr_t const&) src/libasr/../libasr/asr_base_visitor.h:473
+    #3 in LCompilers::ASRToLLVMVisitor::visit_expr_wrapper(LCompilers::ASR::expr_t*, bool, bool) src/libasr/codegen/asr_to_llvm.cpp:16588
+    #4 in LCompilers::ASRToLLVMVisitor::visit_expr_load_wrapper(LCompilers::ASR::expr_t*, long, bool) src/libasr/codegen/asr_to_llvm.cpp:16641
+    #5 in LCompilers::ASRToLLVMVisitor::visit_Cast(LCompilers::ASR::Cast_t const&) src/libasr/codegen/asr_to_llvm.cpp:19655
+    #9 in LCompilers::ASRToLLVMVisitor::visit_Assignment(LCompilers::ASR::Assignment_t const&) src/libasr/codegen/asr_to_llvm.cpp:15064
+    #12 in LCompilers::ASRToLLVMVisitor::generate_function(LCompilers::ASR::Function_t const&) src/libasr/codegen/asr_to_llvm.cpp:11378
+    #13 in LCompilers::FortranEvaluator::get_llvm3(...)
+    #14 in LCompilers::compile_asr_to_object(...)

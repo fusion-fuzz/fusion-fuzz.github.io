@@ -1,0 +1,19 @@
+$ g++ -fsyntax-only -fdump-lang-class t.cc
+t.cc:1:8: internal compiler error: in tree_to_shwi, at tree.cc:6857
+    1 | struct S { char c[1L << 61]; };
+      |        ^
+0x302c13b internal_error(char const*, ...)
+	gcc/diagnostic-global-context.cc:787
+0xdd78da fancy_abort(char const*, int, char const*)
+	gcc/diagnostics/context.cc:1813
+0xaef2fe tree_to_shwi(tree_node const*)
+	gcc/tree.cc:6857
+0xaef2fe tree_to_shwi(tree_node const*)
+	gcc/tree.cc:6855
+0xe17899 dump_class_hierarchy_1
+	gcc/cp/class.cc:9866
+0xe26ad8 dump_class_hierarchy
+	gcc/cp/class.cc:9891
+0xe26ad8 finish_struct_1(tree_node*)
+	gcc/cp/class.cc:8189
+0xe277d7 finish_struct(tree_node*, tree_node*)

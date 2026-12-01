@@ -1,0 +1,23 @@
+thread 'rustc' panicked at compiler/rustc_next_trait_solver/src/solve/assembly/mod.rs:896:29:
+not implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+   1: core::panicking::panic_fmt
+   2: core::panicking::panic
+   3: core::panicking::unimplemented_default_msg
+   4: <rustc_next_trait_solver::solve::eval_ctxt::EvalCtxt<SolverDelegate, TyCtxt>>::assemble_alias_bound_candidates_recur::<TraitClause<TyCtxt>>
+   5: <rustc_next_trait_solver::solve::eval_ctxt::EvalCtxt<SolverDelegate, TyCtxt>>::assemble_alias_bound_candidates::<TraitClause<TyCtxt>>::{closure#1}
+  ...
+  12: <rustc_next_trait_solver::solve::eval_ctxt::EvalCtxt<SolverDelegate, TyCtxt>>::assemble_alias_bound_candidates::<TraitClause<TyCtxt>>
+  13: <rustc_next_trait_solver::solve::eval_ctxt::EvalCtxt<SolverDelegate, TyCtxt>>::assemble_and_evaluate_candidates::<TraitClause<TyCtxt>>
+  14: <rustc_next_trait_solver::solve::eval_ctxt::EvalCtxt<SolverDelegate, TyCtxt>>::compute_trait_goal
+  15: <rustc_next_trait_solver::solve::eval_ctxt::EvalCtxt<SolverDelegate, TyCtxt>>::compute_goal::{closure#0}
+
+error: the compiler unexpectedly panicked. This is a bug
+
+query stack during panic:
+#0 [is_sized_raw] computing whether `view_type!(Foo.{ bar })` is `Sized`
+#1 [layout_of] computing layout of `&mut view_type!(Foo.{ bar })`
+#2 [mir_drops_elaborated_and_const_checked] elaborating drops for `f`
+#3 [required_analysis] running required analysis passes on crate `t`
+end of query stack

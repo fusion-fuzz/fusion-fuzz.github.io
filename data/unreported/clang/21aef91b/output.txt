@@ -1,0 +1,17 @@
+clang: llvm/lib/CodeGen/SelectionDAG/TargetLowering.cpp:213: static llvm::TargetLoweringBase::ArgListTy llvm::TargetLowering::getArgListForFunctionType(llvm::FunctionType*, const llvm::AttributeList&, llvm::ArrayRef<llvm::SDValue>): Assertion `Ops.size() == FuncTy->getNumParams() && "argument count does not match the function type"' failed.
+Stack dump:
+0.	Program arguments: clang --target=armv7-pc-win32-macho -mfloat-abi=softfp -S <source>
+1.	<eof> parser at end of file
+2.	Code generation
+3.	Running pass 'Function Pass Manager' on module '<source>'.
+4.	Running pass 'ARM Instruction Selection' on function '@f'
+#10 llvm::TargetLowering::getArgListForFunctionType(llvm::FunctionType*, llvm::AttributeList const&, llvm::ArrayRef<llvm::SDValue>)
+#11 getDivRemArgList(llvm::SDNode const*, llvm::FunctionType*, llvm::AttributeList const&, llvm::RTLIB::LibcallImpl) ARMISelLowering.cpp
+#12 llvm::ARMTargetLowering::LowerDivRem(llvm::SDValue, llvm::SelectionDAG&) const
+#13 llvm::ARMTargetLowering::LowerOperation(llvm::SDValue, llvm::SelectionDAG&) const
+#14 (anonymous namespace)::SelectionDAGLegalize::LegalizeOp(llvm::SDNode*) LegalizeDAG.cpp
+#15 llvm::SelectionDAG::Legalize()
+#16 llvm::SelectionDAGISel::CodeGenAndEmitDAG()
+#17 llvm::SelectionDAGISel::SelectAllBasicBlocks(llvm::Function const&)
+#18 llvm::SelectionDAGISel::runOnMachineFunction(llvm::MachineFunction&)
+#19 (anonymous namespace)::ARMDAGToDAGISel::runOnMachineFunction(llvm::MachineFunction&)

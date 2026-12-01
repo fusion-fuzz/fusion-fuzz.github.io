@@ -1,0 +1,25 @@
+t.cc:4:13: internal compiler error: in get_class_binding_direct, at cp/name-lookup.cc:1977
+    4 | auto k = J(3);
+      |             ^
+0x302c13b internal_error(char const*, ...)
+	gcc/diagnostic-global-context.cc:787
+0xdd78da fancy_abort(char const*, int, char const*)
+	gcc/diagnostics/context.cc:1813
+0x8b92fb get_class_binding_direct(tree_node*, tree_node*, bool)
+	gcc/cp/name-lookup.cc:1977
+0x106d232 ctor_deduction_guides_for
+	gcc/cp/pt.cc:32734
+0x106d232 deduction_guides_for
+	gcc/cp/pt.cc:32829
+0x106d725 deduction_guides_for
+	gcc/cp/pt.cc:32791
+0x104dfc2 do_class_deduction
+	gcc/cp/pt.cc:32998
+0x104dfc2 do_auto_deduction(tree_node*, tree_node*, tree_node*, int, auto_deduction_context, tree_node*, int, tree_node*)
+	gcc/cp/pt.cc:33220
+0x1135e90 build_functional_cast_1
+	gcc/cp/typeck2.cc:2777
+0x1135e90 build_functional_cast(unsigned long, tree_node*, tree_node*, int)
+	gcc/cp/typeck2.cc:2868
+0xfd6c61 cp_parser_functional_cast
+	gcc/cp/parser.cc:37064

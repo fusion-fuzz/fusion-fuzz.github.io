@@ -1,0 +1,24 @@
+t.c: In function 'g':
+t.c:4:3: internal compiler error: in merge_decls, at c/c-decl.cc:3146
+    4 |   auto void f (void);
+      |   ^~~~
+0x2c8fbdb internal_error(char const*, ...)
+	gcc/diagnostic-global-context.cc:787
+0xcd13e4 fancy_abort(char const*, int, char const*)
+	gcc/diagnostics/context.cc:1813
+0x8045f4 merge_decls
+	gcc/c/c-decl.cc:3146
+0x8045f4 duplicate_decls
+	gcc/c/c-decl.cc:3276
+0xcec53f pushdecl(tree_node*)
+	gcc/c/c-decl.cc:3515
+0xd03622 start_decl(c_declarator*, c_declspecs*, bool, tree_node*, bool, unsigned long*)
+	gcc/c/c-decl.cc:5974
+0xd88115 c_parser_declaration_or_fndef
+	gcc/c/c-parser.cc:3083
+0xd8b112 c_parser_compound_statement_nostart
+	gcc/c/c-parser.cc:7857
+0xd8bfd8 c_parser_compound_statement
+	gcc/c/c-parser.cc:7187
+0xd8a2c9 c_parser_declaration_or_fndef
+	gcc/c/c-parser.cc:3374

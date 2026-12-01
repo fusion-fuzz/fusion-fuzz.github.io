@@ -1,0 +1,16 @@
+clang++: clang/lib/AST/ASTContext.cpp:7844: bool clang::ASTContext::isSameEntity(const clang::NamedDecl*, const clang::NamedDecl*) const: Assertion `TAX && TAY && "Multiversion Function without target attribute"' failed.
+Stack dump:
+0.	Program arguments: clang++ -fsyntax-only -fmodules <source>
+1.	<source>:9:2: current parser token 'pragma'
+#10 clang::ASTContext::isSameEntity(clang::NamedDecl const*, clang::NamedDecl const*) const
+#11 clang::ASTDeclReader::findExisting(clang::NamedDecl*)
+#12 clang::ASTDeclReader::VisitFunctionDecl(clang::FunctionDecl*)
+#13 clang::ASTDeclReader::Visit(clang::Decl*)
+#14 clang::StackExhaustionHandler::runWithSufficientStackSpace(clang::SourceLocation, llvm::function_ref<void ()>)
+#15 clang::ASTReader::ReadDeclRecord(clang::GlobalDeclID)
+#16 clang::ASTReader::GetDecl(clang::GlobalDeclID)
+#17 clang::ASTReader::PassInterestingDeclsToConsumer()
+#18 clang::ASTReader::FinishedDeserializing()
+#19 clang::ASTReader::ReadAST(clang::ModuleFileName, clang::serialization::ModuleKind, clang::SourceLocation, unsigned int, clang::serialization::ModuleFile**)
+#20 clang::CompilerInstance::findOrCompileModuleAndReadAST(llvm::StringRef, clang::SourceLocation, clang::SourceRange, bool)
+#21 clang::CompilerInstance::loadModule(clang::SourceLocation, llvm::ArrayRef<clang::IdentifierLoc>, clang::Module::NameVisibilityKind, bool)

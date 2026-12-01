@@ -1,0 +1,14 @@
+clang++: clang/lib/Sema/SemaDecl.cpp:17441: clang::Decl* clang::Sema::ActOnFinishFunctionBody(clang::Decl*, clang::Stmt*, bool, bool): Assertion `MaybeODRUseExprs.empty() && "Leftover expressions for odr-use checking"' failed.
+Stack dump:
+0.	Program arguments: clang++ -fsyntax-only -fasm-blocks <source>
+1.	<eof> parser at end of file
+2.	<source>:2:10: parsing function body 'f'
+#10 clang::Sema::ActOnFinishFunctionBody(clang::Decl*, clang::Stmt*, bool, bool)
+#11 clang::Parser::ParseFunctionStatementBody(clang::Decl*, clang::Parser::ParseScope&)
+#12 clang::Parser::ParseFunctionDefinition(clang::ParsingDeclarator&, clang::Parser::ParsedTemplateInfo const&, clang::LateParsedAttrList*)
+#13 clang::Parser::ParseDeclGroup(clang::ParsingDeclSpec&, clang::DeclaratorContext, clang::ParsedAttributes&, clang::Parser::ParsedTemplateInfo&, clang::SourceLocation*, clang::Parser::ForRangeInit*)
+#14 clang::Parser::ParseDeclOrFunctionDefInternal(clang::ParsedAttributes&, clang::ParsedAttributes&, clang::ParsingDeclSpec&, clang::AccessSpecifier)
+#15 clang::Parser::ParseDeclarationOrFunctionDefinition(clang::ParsedAttributes&, clang::ParsedAttributes&, clang::ParsingDeclSpec*, clang::AccessSpecifier)
+#16 clang::Parser::ParseExternalDeclaration(clang::ParsedAttributes&, clang::ParsedAttributes&, clang::ParsingDeclSpec*)
+#17 clang::Parser::ParseTopLevelDecl(clang::OpaquePtr<clang::DeclGroupRef>&, clang::Sema::ModuleImportState&)
+#18 clang::ParseAST(clang::Sema&, bool, bool)

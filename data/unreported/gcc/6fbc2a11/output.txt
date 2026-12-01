@@ -1,0 +1,16 @@
+$ gcc -O1 -c t.c
+t.c: In function 'f._assume.0':
+t.c:5:24: error: location references block not in block tree
+    5 |   [[gnu::assume (x++)]];
+      |                        ^
+GIMPLE_NOP
+during GIMPLE pass: cfg
+t.c:5:24: internal compiler error: verify_gimple failed
+0x2c8fbdb internal_error(char const*, ...)
+	gcc/diagnostic-global-context.cc:787
+0x15502ee verify_gimple_in_cfg(function*, bool, bool)
+	gcc/tree-cfg.cc:5654
+0x13971be execute_function_todo
+	gcc/passes.cc:2105
+0x139796b execute_todo
+	gcc/passes.cc:2157

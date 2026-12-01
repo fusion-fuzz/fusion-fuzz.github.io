@@ -1,0 +1,25 @@
+$ g++ -fsyntax-only t.cc
+t.cc: In function 'void f()':
+t.cc:6:5: internal compiler error: in tsubst_expr, at cp/pt.cc:23729
+    6 |     ;
+      |     ^
+0x302c13b internal_error(char const*, ...)
+	gcc/diagnostic-global-context.cc:787
+0xdd78da fancy_abort(char const*, int, char const*)
+	gcc/diagnostics/context.cc:1813
+0x8e3307 tsubst_expr(tree_node*, tree_node*, int, tree_node*)
+	gcc/cp/pt.cc:23729
+0xe52b8b fold_non_dependent_expr_template
+	gcc/cp/constexpr.cc:12311
+0x10c0e21 finish_loop_cond
+	gcc/cp/semantics.cc:1428
+0x101de6a cp_parser_iteration_statement
+	gcc/cp/parser.cc:16619
+0xfdb472 cp_parser_pragma
+	gcc/cp/parser.cc:58148
+0xfdd9a1 cp_parser_statement
+	gcc/cp/parser.cc:14599
+0xfe1298 cp_parser_statement_seq_opt
+	gcc/cp/parser.cc:15223
+0xfe1538 cp_parser_compound_statement
+	gcc/cp/parser.cc:15070

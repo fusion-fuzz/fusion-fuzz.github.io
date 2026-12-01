@@ -1,0 +1,26 @@
+error: internal compiler error: compiler/rustc_const_eval/src/interpret/place.rs:474:13: dereferencing i32
+
+thread 'rustc' panicked at compiler/rustc_const_eval/src/interpret/place.rs:474:13:
+Box<dyn Any>
+stack backtrace:
+   0: std::panicking::begin_panic::<rustc_span::macros::ExplicitBug>
+   1: std::panic::panic_any::<rustc_span::macros::ExplicitBug>
+   2: rustc_span::macros::bug_impl
+   3: <rustc_const_eval::interpret::eval_context::InterpCx<CompileTimeMachine>>::deref_pointer::<rustc_const_eval::interpret::operand::OpTy>
+   4: <rustc_const_eval::interpret::eval_context::InterpCx<CompileTimeMachine>>::hook_special_const_fn
+   5: <rustc_const_eval::const_eval::machine::CompileTimeMachine as rustc_const_eval::interpret::machine::Machine>::find_mir_or_eval_fn
+   6: <rustc_const_eval::interpret::eval_context::InterpCx<CompileTimeMachine>>::init_fn_call
+   7: <rustc_const_eval::interpret::eval_context::InterpCx<CompileTimeMachine>>::eval_terminator
+   8: <rustc_const_eval::interpret::eval_context::InterpCx<CompileTimeMachine>>::step
+   9: rustc_const_eval::const_eval::eval_queries::eval_body_using_ecx::<rustc_middle::mir::consts::ConstAlloc>
+  ...
+  15: rustc_const_eval::const_eval::eval_queries::eval_to_allocation_raw_provider
+
+note: compiler flags: --edition=2018 -Z unleash-the-miri-inside-of-you
+
+query stack during panic:
+#0 [eval_to_allocation_raw] const-evaluating + checking `C`
+#1 [eval_to_const_value_raw] simplifying constant for the type system `C`
+#2 [eval_to_const_value_raw] simplifying constant for the type system `C`
+#3 [required_analysis] running required analysis passes on crate `t`
+end of query stack

@@ -1,0 +1,16 @@
+$ lfortran -c t.f90 -o t.o
+src/libasr/../libasr/asr_walk_visitor.h:1072:30: runtime error: reference binding to misaligned address 0xbebebebebebebebe for type 'const struct expr_t', which requires 4 byte alignment
+0xbebebebebebebebe: note: pointer points here
+<memory cannot be printed>
+    #0 in LCompilers::ASR::BaseWalkVisitor<LCompilers::ASR::VerifyVisitor>::visit_StringItem(LCompilers::ASR::StringItem_t const&) src/libasr/../libasr/asr_walk_visitor.h:1072
+    #1 in visit_expr_t<LCompilers::ASR::VerifyVisitor> src/libasr/../libasr/asr_base_visitor.h:179
+    #2 in LCompilers::ASR::BaseVisitor<LCompilers::ASR::VerifyVisitor>::visit_expr(LCompilers::ASR::expr_t const&) src/libasr/../libasr/asr_base_visitor.h:473
+    #3 in LCompilers::ASR::VerifyVisitor::visit_expr(LCompilers::ASR::expr_t const&) src/libasr/asr_verify.cpp:1915
+    #4 in LCompilers::ASR::BaseWalkVisitor<LCompilers::ASR::VerifyVisitor>::visit_Print(LCompilers::ASR::Print_t const&)
+    #7 in LCompilers::ASR::VerifyVisitor::visit_Function(LCompilers::ASR::Function_t const&) src/libasr/asr_verify.cpp:1148
+    #10 in LCompilers::ASR::VerifyVisitor::visit_TranslationUnit(LCompilers::ASR::TranslationUnit_t const&) src/libasr/asr_verify.cpp:215
+    #11 in LCompilers::asr_verify(LCompilers::ASR::TranslationUnit_t const&, LCompilers::ASRVerifyOptions const&, LCompilers::diag::Diagnostics&) src/libasr/asr_verify.cpp:4761
+    #13 in LCompilers::LFortran::ast_to_asr(...)
+    #14 in LCompilers::FortranEvaluator::get_asr3(...) src/lfortran/fortran_evaluator.cpp:765
+...
+Segfault: Signal SIGSEGV (segmentation fault) received

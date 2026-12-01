@@ -1,0 +1,32 @@
+warning: skipping const checks
+   |
+help: skipping check that does not even have a feature gate
+  --> t.rs:10:5
+   |
+10 |     Default::default()
+   |     ^^^^^^^^^^^^^^^^^^
+
+note: no errors encountered even though delayed bugs were created
+
+note: those delayed bugs will now be shown as internal compiler errors
+
+error: internal compiler error: this should have reported a [const] error in HIR
+  --> t.rs:10:5
+   |
+10 |     Default::default()
+   |     ^^^^^^^^^^^^^^^^^^
+   |
+note: delayed at compiler/rustc_const_eval/src/check_consts/check.rs:386:18
+         0: <rustc_errors::DiagCtxtInner>::emit_diagnostic
+         1: <rustc_errors::DiagCtxtHandle>::emit_diagnostic
+         2: <rustc_errors::diagnostic::Diag>::emit_err
+         3: <rustc_errors::DiagCtxtHandle>::span_delayed_bug::<rustc_span::span_encoding::Span, &str>
+         4: <rustc_const_eval::check_consts::check::Checker>::revalidate_conditional_constness
+         5: <rustc_const_eval::check_consts::check::Checker as rustc_middle::mir::visit::Visitor>::visit_terminator
+         ...
+        10: <rustc_const_eval::check_consts::check::Checker>::check_body
+        11: rustc_mir_transform::mir_const_qualif
+        ...
+        30: rustc_mir_transform::mir_promoted
+
+note: compiler flags: -Z unleash-the-miri-inside-of-you
