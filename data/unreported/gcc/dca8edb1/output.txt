@@ -1,0 +1,16 @@
+$ g++ -O1 -fnon-call-exceptions -S t.cc
+t.cc: In function 'float f(float, float)':
+t.cc:2:7: error: dead statement in EH table
+    2 | float f (float x, float y)
+      |       ^
+_7 = _1 / y_6(D);
+during GIMPLE pass: backprop
+t.cc:2:7: internal compiler error: verify_gimple failed
+0x302c13b internal_error(char const*, ...)
+	gcc/diagnostic-global-context.cc:787
+0x18e2a1e verify_gimple_in_cfg(function*, bool, bool)
+	gcc/tree-cfg.cc:5654
+0x17323be execute_function_todo
+	gcc/passes.cc:2105
+0x1732b6b execute_todo
+	gcc/passes.cc:2157

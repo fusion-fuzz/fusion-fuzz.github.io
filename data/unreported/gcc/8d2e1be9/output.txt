@@ -1,0 +1,18 @@
+$ gcc -O2 -S t.c
+t.c: In function 'f':
+t.c:6:19: error: '.CLZ' call with an argument that is not unsigned integer
+    6 |     p[i] = q[i] ? __builtin_clz (q[i]) : 32;
+      |                   ^~~~~~~~~~~~~~~~~~~~
+iftmp.0_11 = .CLZ (_4, 32);
+during GIMPLE pass: ifcvt
+t.c:3:6: internal compiler error: verify_gimple failed
+    3 | void f (int *p, int *q)
+      |      ^
+0x2c8fbdb internal_error(char const*, ...)
+	gcc/diagnostic-global-context.cc:787
+0x15502ee verify_gimple_in_cfg(function*, bool, bool)
+	gcc/tree-cfg.cc:5654
+0x13971be execute_function_todo
+	gcc/passes.cc:2105
+0x139796b execute_todo
+	gcc/passes.cc:2157

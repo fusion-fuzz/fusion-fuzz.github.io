@@ -1,0 +1,17 @@
+clang++: clang/lib/Sema/SemaDecl.cpp:1389: void clang::Sema::PushDeclContext(clang::Scope*, clang::DeclContext*): Assertion `DC->getLexicalParent() == CurContext && "The next DeclContext should be lexically contained in the current one."' failed.
+Stack dump:
+0.	Program arguments: clang++ -x objective-c++ -fsyntax-only <source>
+1.	<source>:4:11: current parser token '{'
+2.	<source>:5:1: parsing namespace 'N'
+#10 clang::Sema::PushDeclContext(clang::Scope*, clang::DeclContext*)
+#11 clang::SemaObjC::ActOnStartOfObjCMethodDef(clang::Scope*, clang::Decl*)
+#12 clang::Parser::ParseLexedObjCMethodDefs(clang::Parser::LexedMethod&, bool)
+#13 clang::Parser::ObjCImplParsingDataRAII::finish(clang::SourceRange)
+#14 clang::Parser::ParseObjCAtEndDeclaration(clang::SourceRange)
+#15 clang::Parser::ParseObjCAtDirectives(clang::ParsedAttributes&, clang::ParsedAttributes&)
+#16 clang::Parser::ParseExternalDeclaration(clang::ParsedAttributes&, clang::ParsedAttributes&, clang::ParsingDeclSpec*)
+#17 clang::Parser::ParseInnerNamespace(llvm::SmallVector<clang::Parser::InnerNamespaceInfo, 4u> const&, unsigned int, clang::SourceLocation&, clang::ParsedAttributes&, clang::BalancedDelimiterTracker&)
+#18 clang::Parser::ParseNamespace(clang::DeclaratorContext, clang::SourceLocation&, clang::SourceLocation)
+#19 clang::Parser::ParseDeclaration(clang::DeclaratorContext, clang::SourceLocation&, clang::ParsedAttributes&, clang::ParsedAttributes&, clang::SourceLocation*)
+#20 clang::Parser::ParseExternalDeclaration(clang::ParsedAttributes&, clang::ParsedAttributes&, clang::ParsingDeclSpec*)
+#21 clang::Parser::ParseObjCAtImplementationDeclaration(clang::SourceLocation, clang::ParsedAttributes&)

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fusion-Fuzz Bugs</title>
-<meta name="description" content="1,889 bugs found by Fusion-Fuzz in compilers and language runtimes.">
+<meta name="description" content="1,897 bugs found by Fusion-Fuzz in compilers and language runtimes.">
 <style>
 :root {
   --bg: #ffffff; --fg: #1f2328; --muted: #656d76; --line: #d8dee4; --soft: #f6f8fa; --hover: #f3f5f7;
@@ -97,7 +97,7 @@ footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
 <aside class="note"><b>Note.</b> We do not report most bugs from Dec. 2026 due to the growing bug flooding problem, and we show found bugs in this tracker. Many bugs found by Fusion-Fuzz have not been reported yet (<a href="#bugs" data-show="unreported">marked Unreported</a>). It is known that they are mixed with false alarms and duplicate bugs. We appreciate any effort to filter, validate, report, and fix true and important bugs to the corresponding vendors for more robust programming language implementations. <a href="https://github.com/fusion-fuzz/fusion-fuzz">Fusion-Fuzz</a>.</aside>
 
 <section class="stats">
-<div><b>1,889</b><span>Bugs</span></div>
+<div><b>1,897</b><span>Bugs</span></div>
 <div><b>498</b><span>Reported</span></div>
 <div><b>260</b><span>Fixed</span></div>
 <div><b>146</b><span>Confirmed</span></div>
@@ -107,13 +107,13 @@ footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
 <table id="ptable">
 <thead><tr><th>Project</th><th>Bugs</th><th>Reported</th><th>Fixed</th><th>Confirmed</th><th>Unreported</th></tr></thead>
 <tbody>
-<tr data-p="Clang"><td><a href="#bugs">Clang</a></td><td>489</td><td>59</td><td>16</td><td>35</td><td>430</td></tr>
-<tr data-p="GCC"><td><a href="#bugs">GCC</a></td><td>239</td><td>59</td><td>7</td><td>19</td><td>180</td></tr>
+<tr data-p="Clang"><td><a href="#bugs">Clang</a></td><td>490</td><td>59</td><td>16</td><td>35</td><td>431</td></tr>
+<tr data-p="GCC"><td><a href="#bugs">GCC</a></td><td>243</td><td>59</td><td>7</td><td>19</td><td>184</td></tr>
 <tr data-p="XLA"><td><a href="#bugs">XLA</a></td><td>234</td><td>19</td><td>12</td><td>6</td><td>215</td></tr>
-<tr data-p="LFortran"><td><a href="#bugs">LFortran</a></td><td>194</td><td>23</td><td>17</td><td>3</td><td>171</td></tr>
+<tr data-p="LFortran"><td><a href="#bugs">LFortran</a></td><td>195</td><td>23</td><td>17</td><td>3</td><td>172</td></tr>
 <tr data-p="Swift"><td><a href="#bugs">Swift</a></td><td>148</td><td>51</td><td>18</td><td>12</td><td>97</td></tr>
 <tr data-p="PHP"><td><a href="#bugs">PHP</a></td><td>112</td><td>75</td><td>58</td><td>14</td><td>37</td></tr>
-<tr data-p="Rust"><td><a href="#bugs">Rust</a></td><td>105</td><td>11</td><td>7</td><td>2</td><td>94</td></tr>
+<tr data-p="Rust"><td><a href="#bugs">Rust</a></td><td>107</td><td>11</td><td>7</td><td>2</td><td>96</td></tr>
 <tr data-p="Flang"><td><a href="#bugs">Flang</a></td><td>90</td><td>38</td><td>10</td><td>19</td><td>52</td></tr>
 <tr data-p="MLIR"><td><a href="#bugs">MLIR</a></td><td>63</td><td>41</td><td>30</td><td>8</td><td>22</td></tr>
 <tr data-p="CPython"><td><a href="#bugs">CPython</a></td><td>59</td><td>53</td><td>40</td><td>13</td><td>6</td></tr>
@@ -137,13 +137,13 @@ footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
 <div class="tools">
 <input id="q" type="search" placeholder="Search title, issue number or ID" aria-label="Search">
 <select id="fp" aria-label="Project"><option value="">All projects</option>
-<option value="Clang">Clang (489)</option>
-<option value="GCC">GCC (239)</option>
+<option value="Clang">Clang (490)</option>
+<option value="GCC">GCC (243)</option>
 <option value="XLA">XLA (234)</option>
-<option value="LFortran">LFortran (194)</option>
+<option value="LFortran">LFortran (195)</option>
 <option value="Swift">Swift (148)</option>
 <option value="PHP">PHP (112)</option>
-<option value="Rust">Rust (105)</option>
+<option value="Rust">Rust (107)</option>
 <option value="Flang">Flang (90)</option>
 <option value="MLIR">MLIR (63)</option>
 <option value="CPython">CPython (59)</option>
@@ -162,14 +162,50 @@ footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
 <option value="R">R (3)</option>
 </select>
 <select id="fs" aria-label="Status"><option value="">All statuses</option>
-<option value="reported">Reported (498)</option><option value="fixed">Fixed (260)</option><option value="confirmed">Confirmed (146)</option><option value="open">Open (92)</option><option value="unreported">Unreported (1391)</option>
+<option value="reported">Reported (498)</option><option value="fixed">Fixed (260)</option><option value="confirmed">Confirmed (146)</option><option value="open">Open (92)</option><option value="unreported">Unreported (1399)</option>
 </select>
-<span class="count" id="count">1,889 bugs</span>
+<span class="count" id="count">1,897 bugs</span>
 </div>
 <div class="list" id="list">
+<details class="bug" id="gcc-8d2e1be9" data-p="GCC" data-s="unreported" data-q="gcc  gcc-8d2e1be9 [17 regression] ice: verify_gimple failed (&#x27;.clz&#x27; call with an argument that is not unsigned integer) in ifcvt when __builtin_clz is redeclared with an int parameter" data-dir="data/unreported/gcc/8d2e1be9" data-files="{&quot;reproducer&quot;: &quot;reproducer.c&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="c">
+<summary><span class="st st-unreported">Unreported</span><span class="pj">GCC</span><span class="tt">[17 Regression] ICE: verify_gimple failed (&#x27;.CLZ&#x27; call with an argument that is not unsigned integer) in ifcvt when __builtin_clz is redeclared with an int parameter</span><span class="dt">2026-12-03</span></summary>
+<div class="det"><p class="meta"><span>Not reported yet</span><span>Found 2026-12-03</span><span>Files: <a href="data/unreported/gcc/8d2e1be9/reproducer.c">reproducer.c</a> · <a href="data/unreported/gcc/8d2e1be9/command.txt">command.txt</a> · <a href="data/unreported/gcc/8d2e1be9/output.txt">output.txt</a></span></p><div class="slot"></div></div>
+</details>
+<details class="bug" id="rust-1690ffac" data-p="Rust" data-s="unreported" data-q="rust  rust-1690ffac ice: unsafe precondition violated (`slice::from_raw_parts_mut` with a null pointer) in `demangle_callback` when `--emit=llvm-ir` prints an unnamed function" data-dir="data/unreported/rust/1690ffac" data-files="{&quot;reproducer&quot;: &quot;reproducer.rs&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="rust">
+<summary><span class="st st-unreported">Unreported</span><span class="pj">Rust</span><span class="tt">ICE: unsafe precondition violated (`slice::from_raw_parts_mut` with a null pointer) in `demangle_callback` when `--emit=llvm-ir` prints an unnamed function</span><span class="dt">2026-12-02</span></summary>
+<div class="det"><p class="meta"><span>Not reported yet</span><span>Found 2026-12-02</span><span>Files: <a href="data/unreported/rust/1690ffac/reproducer.rs">reproducer.rs</a> · <a href="data/unreported/rust/1690ffac/command.txt">command.txt</a> · <a href="data/unreported/rust/1690ffac/output.txt">output.txt</a></span></p><div class="slot"></div></div>
+</details>
+<details class="bug" id="gcc-4c71c10e" data-p="GCC" data-s="unreported" data-q="gcc  gcc-4c71c10e ice: tree check: expected array_type, have template_type_parm in array_ref_low_bound, at tree.cc:13491 with -fdump-tree-gimple after an invalid expansion-statement range with a structured binding pack" data-dir="data/unreported/gcc/4c71c10e" data-files="{&quot;reproducer&quot;: &quot;reproducer.cc&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="cpp">
+<summary><span class="st st-unreported">Unreported</span><span class="pj">GCC</span><span class="tt">ICE: tree check: expected array_type, have template_type_parm in array_ref_low_bound, at tree.cc:13491 with -fdump-tree-gimple after an invalid expansion-statement range with a structured binding pack</span><span class="dt">2026-12-02</span></summary>
+<div class="det"><p class="meta"><span>Not reported yet</span><span>Found 2026-12-02</span><span>Files: <a href="data/unreported/gcc/4c71c10e/reproducer.cc">reproducer.cc</a> · <a href="data/unreported/gcc/4c71c10e/command.txt">command.txt</a> · <a href="data/unreported/gcc/4c71c10e/output.txt">output.txt</a></span></p><div class="slot"></div></div>
+</details>
+<details class="bug" id="rust-96ef788b" data-p="Rust" data-s="unreported" data-q="rust  rust-96ef788b ice: `not implemented` in the next solver&#x27;s `canonicalizer::inner_fold_ty` for a `view_type!` of a struct with a lifetime parameter" data-dir="data/unreported/rust/96ef788b" data-files="{&quot;reproducer&quot;: &quot;reproducer.rs&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="rust">
+<summary><span class="st st-unreported">Unreported</span><span class="pj">Rust</span><span class="tt">ICE: `not implemented` in the next solver&#x27;s `Canonicalizer::inner_fold_ty` for a `view_type!` of a struct with a lifetime parameter</span><span class="dt">2026-12-01</span></summary>
+<div class="det"><p class="meta"><span>Not reported yet</span><span>Found 2026-12-01</span><span>Files: <a href="data/unreported/rust/96ef788b/reproducer.rs">reproducer.rs</a> · <a href="data/unreported/rust/96ef788b/command.txt">command.txt</a> · <a href="data/unreported/rust/96ef788b/output.txt">output.txt</a></span></p><div class="slot"></div></div>
+</details>
+<details class="bug" id="lfortran-f1625d2d" data-p="LFortran" data-s="unreported" data-q="lfortran  lfortran-f1625d2d implicitly typed statement function in a procedure with an entry statement gets a null result type (assertfailed: f != nullptr / segfault)" data-dir="data/unreported/lfortran/f1625d2d" data-files="{&quot;reproducer&quot;: &quot;reproducer.f90&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="fortran">
+<summary><span class="st st-unreported">Unreported</span><span class="pj">LFortran</span><span class="tt">Implicitly typed statement function in a procedure with an ENTRY statement gets a null result type (AssertFailed: f != nullptr / segfault)</span><span class="dt">2026-12-01</span></summary>
+<div class="det"><p class="meta"><span>Not reported yet</span><span>Found 2026-12-01</span><span>Files: <a href="data/unreported/lfortran/f1625d2d/reproducer.f90">reproducer.f90</a> · <a href="data/unreported/lfortran/f1625d2d/command.txt">command.txt</a> · <a href="data/unreported/lfortran/f1625d2d/output.txt">output.txt</a></span></p><div class="slot"></div></div>
+</details>
+<details class="bug" id="gcc-dca8edb1" data-p="GCC" data-s="unreported" data-q="gcc  gcc-dca8edb1 [17 regression] ice: verify_gimple failed (dead statement in eh table) in backprop with -fnon-call-exceptions" data-dir="data/unreported/gcc/dca8edb1" data-files="{&quot;reproducer&quot;: &quot;reproducer.cc&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="cpp">
+<summary><span class="st st-unreported">Unreported</span><span class="pj">GCC</span><span class="tt">[17 Regression] ICE: verify_gimple failed (dead statement in EH table) in backprop with -fnon-call-exceptions</span><span class="dt">2026-12-01</span></summary>
+<div class="det"><p class="meta"><span>Not reported yet</span><span>Found 2026-12-01</span><span>Files: <a href="data/unreported/gcc/dca8edb1/reproducer.cc">reproducer.cc</a> · <a href="data/unreported/gcc/dca8edb1/command.txt">command.txt</a> · <a href="data/unreported/gcc/dca8edb1/output.txt">output.txt</a></span></p><div class="slot"></div></div>
+</details>
+<details class="bug" id="gcc-362014bd" data-p="GCC" data-s="unreported" data-q="gcc  gcc-362014bd [16/17 regression] ice: segmentation fault in is_capture_proxy with an init-capture used in the requires-clause of a generic lambda in a function template" data-dir="data/unreported/gcc/362014bd" data-files="{&quot;reproducer&quot;: &quot;reproducer.cc&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="cpp">
+<summary><span class="st st-unreported">Unreported</span><span class="pj">GCC</span><span class="tt">[16/17 Regression] ICE: Segmentation fault in is_capture_proxy with an init-capture used in the requires-clause of a generic lambda in a function template</span><span class="dt">2026-12-01</span></summary>
+<div class="det"><p class="meta"><span>Not reported yet</span><span>Found 2026-12-01</span><span>Files: <a href="data/unreported/gcc/362014bd/reproducer.cc">reproducer.cc</a> · <a href="data/unreported/gcc/362014bd/command.txt">command.txt</a> · <a href="data/unreported/gcc/362014bd/output.txt">output.txt</a></span></p><div class="slot"></div></div>
+</details>
+<details class="bug" id="gcc-078cc7e2" data-p="GCC" data-s="unreported" data-q="gcc  gcc-078cc7e2 [17 regression] ice in bitmap_check_index, at sbitmap.h:105 in vect_transform_slp_perm_load_1 with an outer-loop pointer step of 0x8000000000000000" data-dir="data/unreported/gcc/078cc7e2" data-files="{&quot;reproducer&quot;: &quot;reproducer.c&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="c">
+<summary><span class="st st-unreported">Unreported</span><span class="pj">GCC</span><span class="tt">[17 Regression] ICE in bitmap_check_index, at sbitmap.h:105 in vect_transform_slp_perm_load_1 with an outer-loop pointer step of 0x8000000000000000</span><span class="dt">2026-12-01</span></summary>
+<div class="det"><p class="meta"><span>Not reported yet</span><span>Found 2026-12-01</span><span>Files: <a href="data/unreported/gcc/078cc7e2/reproducer.c">reproducer.c</a> · <a href="data/unreported/gcc/078cc7e2/command.txt">command.txt</a> · <a href="data/unreported/gcc/078cc7e2/output.txt">output.txt</a></span></p><div class="slot"></div></div>
+</details>
 <details class="bug" id="clang-b08eb182" data-p="Clang" data-s="unreported" data-q="clang  clang-b08eb182 [clang] assertion `maybeodruseexprs.empty() &amp;&amp; &quot;leftover expressions for odr-use checking&quot;&#x27; failed with a const int used in an ms-style __asm block" data-dir="data/unreported/clang/b08eb182" data-files="{&quot;reproducer&quot;: &quot;reproducer.cpp&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="cpp">
 <summary><span class="st st-unreported">Unreported</span><span class="pj">Clang</span><span class="tt">[clang] Assertion `MaybeODRUseExprs.empty() &amp;&amp; &quot;Leftover expressions for odr-use checking&quot;&#x27; failed with a const int used in an MS-style __asm block</span><span class="dt">2026-12-01</span></summary>
 <div class="det"><p class="meta"><span>Not reported yet</span><span>Found 2026-12-01</span><span>Files: <a href="data/unreported/clang/b08eb182/reproducer.cpp">reproducer.cpp</a> · <a href="data/unreported/clang/b08eb182/command.txt">command.txt</a> · <a href="data/unreported/clang/b08eb182/output.txt">output.txt</a></span></p><div class="slot"></div></div>
+</details>
+<details class="bug" id="clang-660170af" data-p="Clang" data-s="unreported" data-q="clang  clang-660170af [clang][objc++] assertion `dc-&gt;getlexicalparent() == curcontext &amp;&amp; &quot;the next declcontext should be lexically contained in the current one.&quot;` failed in sema::pushdeclcontext when `@end` of an `@implementation` appears inside a namespace" data-dir="data/unreported/clang/660170af" data-files="{&quot;reproducer&quot;: &quot;reproducer.mm&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="objc++">
+<summary><span class="st st-unreported">Unreported</span><span class="pj">Clang</span><span class="tt">[clang][ObjC++] Assertion `DC-&gt;getLexicalParent() == CurContext &amp;&amp; &quot;The next DeclContext should be lexically contained in the current one.&quot;` failed in Sema::PushDeclContext when `@end` of an `@implementation` appears inside a namespace</span><span class="dt">2026-12-01</span></summary>
+<div class="det"><p class="meta"><span>Not reported yet</span><span>Found 2026-12-01</span><span>Files: <a href="data/unreported/clang/660170af/reproducer.mm">reproducer.mm</a> · <a href="data/unreported/clang/660170af/command.txt">command.txt</a> · <a href="data/unreported/clang/660170af/output.txt">output.txt</a></span></p><div class="slot"></div></div>
 </details>
 <details class="bug" id="rust-40a2ef74" data-p="Rust" data-s="unreported" data-q="rust  rust-40a2ef74 ice: `not implemented` in `assemble_alias_bound_candidates_recur` for a `view_type!` (`ty::view`) self type under the next solver" data-dir="data/unreported/rust/40a2ef74" data-files="{&quot;reproducer&quot;: &quot;reproducer.rs&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="rust">
 <summary><span class="st st-unreported">Unreported</span><span class="pj">Rust</span><span class="tt">ICE: `not implemented` in `assemble_alias_bound_candidates_recur` for a `view_type!` (`ty::View`) self type under the next solver</span><span class="dt">2026-11-30</span></summary>
@@ -2662,10 +2698,6 @@ footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
 <details class="bug" id="gcc-3606b8df" data-p="GCC" data-s="unreported" data-q="gcc  gcc-3606b8df ice: in c_finish_omp_for, at c-family/c-omp.cc:1043" data-dir="data/unreported/gcc/3606b8df" data-files="{&quot;reproducer&quot;: &quot;reproducer.c&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="c">
 <summary><span class="st st-unreported">Unreported</span><span class="pj">GCC</span><span class="tt">ICE: in c_finish_omp_for, at c-family/c-omp.cc:1043</span><span class="dt">2026-10-05</span></summary>
 <div class="det"><p class="meta"><span>Not reported yet</span><span>Found 2026-10-05</span><span>Files: <a href="data/unreported/gcc/3606b8df/reproducer.c">reproducer.c</a> · <a href="data/unreported/gcc/3606b8df/output.txt">output.txt</a></span></p><div class="slot"></div></div>
-</details>
-<details class="bug" id="gcc-2fbea006" data-p="GCC" data-s="unreported" data-q="gcc  gcc-2fbea006 [gcc c++20] lambda whose requires-clause names an init-capture that shadows a namespace-scope function: ice in `tsubst_expr` (pt.cc:23174, `gcc_assert (seen_error ())`)" data-dir="data/unreported/gcc/2fbea006" data-files="{&quot;reproducer&quot;: &quot;reproducer.cc&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="cpp">
-<summary><span class="st st-unreported">Unreported</span><span class="pj">GCC</span><span class="tt">[GCC C++20] lambda whose requires-clause names an init-capture that shadows a namespace-scope function: ICE in `tsubst_expr` (pt.cc:23174, `gcc_assert (seen_error ())`)</span><span class="dt">2026-10-05</span></summary>
-<div class="det"><p class="meta"><span>Not reported yet</span><span>Found 2026-10-05</span><span>Files: <a href="data/unreported/gcc/2fbea006/reproducer.cc">reproducer.cc</a> · <a href="data/unreported/gcc/2fbea006/output.txt">output.txt</a></span></p><div class="slot"></div></div>
 </details>
 <details class="bug" id="rust-b9b6743d" data-p="Rust" data-s="unreported" data-q="rust  rust-b9b6743d panic: compiler/rustc_ast_pretty/src/pp.rs:266" data-dir="data/unreported/rust/b9b6743d" data-files="{&quot;reproducer&quot;: &quot;reproducer.rs&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="rust">
 <summary><span class="st st-unreported">Unreported</span><span class="pj">Rust</span><span class="tt">PANIC: compiler/rustc_ast_pretty/src/pp.rs:266</span><span class="dt">2026-10-04</span></summary>

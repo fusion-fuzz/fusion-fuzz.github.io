@@ -1,0 +1,11 @@
+$ lfortran --implicit-typing --implicit-interface -c t.f90
+src/libasr/../libasr/asr_expr_call_replacer_visitor.h:178:31: runtime error: reference binding to null pointer of type 'const struct ttype_t'
+    #0 in visit_Variable src/libasr/../libasr/asr_expr_call_replacer_visitor.h:178
+    #1 in visit_symbol_t<LCompilers::ASRUtils::update_call_args(Allocator&, LCompilers::SymbolTable*, bool)::ArgsVisitor> src/libasr/../libasr/asr_base_visitor.h:39
+    #3 in visit_Function src/libasr/asr_utils.cpp:1413
+    #10 in LCompilers::ASRUtils::update_call_args(Allocator&, LCompilers::SymbolTable*, bool) src/libasr/asr_utils.cpp:1428
+    #11 in CommonVisitor<BodyVisitor>::replace_variable_with_opaque_procedure(...) src/lfortran/semantics/ast_common_visitor.h:22297
+    #12 in CommonVisitor<BodyVisitor>::visit_FuncCallOrArray(...) src/lfortran/semantics/ast_common_visitor.h:23664
+    #15 in BodyVisitor::create_statement_function(LCompilers::LFortran::AST::Assignment_t const&) src/lfortran/semantics/ast_body_visitor.cpp:7171
+    #20 in void BodyVisitor::populate_master_function<LCompilers::LFortran::AST::Subroutine_t>(...) src/lfortran/semantics/ast_body_visitor.cpp:6512
+Segfault: Signal SIGSEGV (segmentation fault) received

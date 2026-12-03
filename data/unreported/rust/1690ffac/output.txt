@@ -1,0 +1,32 @@
+thread 'opt cgu.0' panicked at compiler/rustc_codegen_llvm/src/back/write.rs:1055:30:
+unsafe precondition(s) violated: slice::from_raw_parts_mut requires the pointer to be aligned and non-null, and the total size of the slice not to exceed `isize::MAX`
+
+This indicates a bug in the program. This Undefined Behavior check is optional, and cannot be relied on for safety.
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+   1: core::panicking::panic_nounwind_fmt::runtime
+   2: core::panicking::panic_nounwind_fmt
+   3: core::slice::raw::from_raw_parts_mut::precondition_check
+   4: core::slice::raw::from_raw_parts_mut::<u8>
+   5: rustc_codegen_llvm::back::write::codegen::{closure#0}::demangle_callback
+             at ./compiler/rustc_codegen_llvm/src/back/write.rs:1055:30
+   6: CallDemangle
+             at ./compiler/rustc_llvm/llvm-wrapper/PassWrapper.cpp:1199:22
+   7: emitFunctionAnnot
+             at ./compiler/rustc_llvm/llvm-wrapper/PassWrapper.cpp:1216:39
+   8: (anonymous namespace)::AssemblyWriter::printFunction(llvm::Function const*)
+   9: (anonymous namespace)::AssemblyWriter::printModule(llvm::Module const*)
+  10: llvm::Module::print(llvm::raw_ostream&, llvm::AssemblyAnnotationWriter*, bool, bool) const
+  11: LLVMRustPrintModule
+             at ./compiler/rustc_llvm/llvm-wrapper/PassWrapper.cpp:1271:19
+  12: rustc_codegen_llvm::back::write::codegen::{closure#0}
+             at ./compiler/rustc_codegen_llvm/src/back/write.rs:1069:26
+  13: <rustc_codegen_llvm::back::llvm_backend::ModuleLlvm>::with_module_refs::<(), rustc_codegen_llvm::back::write::codegen::{closure#0}>
+  14: rustc_codegen_llvm::back::write::codegen
+  15: rustc_codegen_ssa::back::write::execute_optimize_work_item::<rustc_codegen_llvm::back::llvm_backend::LlvmCodegenBackend>
+
+error: the compiler unexpectedly panicked. This is a bug
+
+query stack during panic:
+end of query stack
+thread caused non-unwinding panic. aborting.

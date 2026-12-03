@@ -1,0 +1,28 @@
+$ gcc -O3 -S t.c
+during GIMPLE pass: vect
+t.c: In function 'foo':
+t.c:1:5: internal compiler error: in bitmap_check_index, at sbitmap.h:105
+    1 | int foo (unsigned char *w)
+      |     ^~~
+0x2c8fbdb internal_error(char const*, ...)
+	gcc/diagnostic-global-context.cc:787
+0xcd13e4 fancy_abort(char const*, int, char const*)
+	gcc/diagnostics/context.cc:1813
+0x9e38a4 bitmap_check_index(simple_bitmap_def const*, int)
+	gcc/sbitmap.h:105
+0x9e38a4 bitmap_set_bit(simple_bitmap_def*, int)
+	gcc/sbitmap.h:133
+0x9e38a4 vect_transform_slp_perm_load_1
+	gcc/tree-vect-slp.cc:11510
+0x1854b90 vect_transform_slp_perm_load(vec_info*, _slp_tree*, vec<tree_node*, va_heap, vl_ptr> const&, gimple_stmt_iterator*, poly_int<1u, unsigned long>, bool, vect_load_store_data*, unsigned int*, unsigned int*, bool)
+	gcc/tree-vect-slp.cc:11706
+0x17e86c6 get_load_store_type
+	gcc/tree-vect-stmts.cc:2121
+0x17f9457 vectorizable_load
+	gcc/tree-vect-stmts.cc:10013
+0x180ca26 vect_analyze_stmt(vec_info*, _slp_tree*, _slp_instance*, vec<stmt_info_for_cost, va_heap, vl_ptr>*)
+	gcc/tree-vect-stmts.cc:13278
+0x18715dc vect_slp_analyze_node_operations_1
+	gcc/tree-vect-slp.cc:8963
+0x18715dc vect_slp_analyze_node_operations
+	gcc/tree-vect-slp.cc:9253

@@ -1,0 +1,26 @@
+thread 'rustc' panicked at compiler/rustc_next_trait_solver/src/canonical/canonicalizer.rs:424:29:
+not implemented
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+   1: core::panicking::panic_fmt
+   2: core::panicking::panic
+   3: core::panicking::unimplemented_default_msg
+   4: <rustc_next_trait_solver::canonical::canonicalizer::Canonicalizer<SolverDelegate, TyCtxt>>::inner_fold_ty
+   5: <rustc_next_trait_solver::canonical::canonicalizer::Canonicalizer<SolverDelegate, TyCtxt> as TypeFolder<TyCtxt>>::fold_ty
+  ...
+  20: <rustc_next_trait_solver::canonical::canonicalizer::Canonicalizer<SolverDelegate, TyCtxt>>::canonicalize_input::<Predicate>
+  21: rustc_next_trait_solver::canonical::canonicalize_goal::<SolverDelegate, TyCtxt>
+  22: <rustc_next_trait_solver::solve::eval_ctxt::EvalCtxt<SolverDelegate, TyCtxt>>::evaluate_goal_raw
+  ...
+  32: <rustc_trait_selection::traits::engine::ObligationCtxt<FulfillmentError>>::evaluate_obligations_error_on_ambiguity
+  33: rustc_hir_analysis::check::wfcheck::enter_wf_checking_ctxt::<rustc_hir_analysis::check::wfcheck::check_item_fn::{closure#0}>
+  34: rustc_hir_analysis::check::wfcheck::check_item_fn
+  35: rustc_hir_analysis::check::wfcheck::check_item
+
+error: the compiler unexpectedly panicked. This is a bug
+
+query stack during panic:
+#0 [check_well_formed] checking that `f` is well-formed
+#1 [check_type_wf] checking that types are well-formed
+#2 [required_analysis] running required analysis passes on crate `t`
+end of query stack

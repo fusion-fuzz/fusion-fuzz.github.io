@@ -1,0 +1,35 @@
+$ g++ -std=c++20 -fsyntax-only t.cc
+t.cc: In substitution of 'template<class auto:1> g<int>()::<lambda(auto:1)> [with auto:1 = int]':
+t.cc:4:52:   required from 'void g() [with T = int]'
+    4 |   [x = 0] (auto t) requires requires { x + t; } {} (1);
+      |   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~
+t.cc:6:23:   required from here
+    6 | template void g<int> ();
+      |                       ^
+t.cc:4:42: internal compiler error: Segmentation fault
+    4 |   [x = 0] (auto t) requires requires { x + t; } {} (1);
+      |                                        ~~^~~
+0x302c13b internal_error(char const*, ...)
+	gcc/diagnostic-global-context.cc:787
+0x188e9e3 crash_signal
+	gcc/toplev.cc:325
+0xf207bc is_capture_proxy(tree_node*)
+	gcc/cp/lambda.cc:291
+0xf2112c is_normal_capture_proxy(tree_node*)
+	gcc/cp/lambda.cc:300
+0xf0dde8 mark_use(tree_node*, bool, bool, unsigned long, bool)
+	gcc/cp/expr.cc:117
+0x1117dfc cp_perform_integral_promotions(tree_node*, int)
+	gcc/cp/typeck.cc:2766
+0x111f2d5 cp_default_conversion
+	gcc/cp/typeck.cc:2741
+0x1122280 cp_build_binary_op(op_location_t const&, tree_code, tree_node*, tree_node*, int)
+	gcc/cp/typeck.cc:5563
+0xe066e4 build_new_op(op_location_t const&, tree_code, int, tree_node*, tree_node*, tree_node*, tree_node*, tree_node**, int)
+	gcc/cp/call.cc:7782
+0x11132b2 build_x_binary_op(op_location_t const&, tree_code, tree_node*, tree_code, tree_node*, tree_code, tree_node*, tree_node**, int)
+	gcc/cp/typeck.cc:5040
+0x10519fc tsubst_expr(tree_node*, tree_node*, int, tree_node*)
+	gcc/cp/pt.cc:22059
+0xe599fd tsubst_valid_expression_requirement
+	gcc/cp/constraint.cc:1375

@@ -1,0 +1,32 @@
+$ g++ -std=c++26 -S -fdump-tree-gimple t.cc
+t.cc: In function 'void f()':
+t.cc:3:31: error: 'A' was not declared in this scope
+    3 |   template for (auto [...e] : A ())
+      |                               ^
+t.cc:1:6: internal compiler error: tree check: expected array_type, have template_type_parm in array_ref_low_bound, at tree.cc:13491
+    1 | void f ()
+      |      ^
+0x302c13b internal_error(char const*, ...)
+	gcc/diagnostic-global-context.cc:787
+0xaece58 tree_check_failed(tree_node const*, char const*, int, char const*, ...)
+	gcc/tree.cc:9394
+0xaf7866 tree_check(tree_node*, char const*, int, char const*, tree_code)
+	gcc/tree.h:4063
+0xaf7866 array_ref_low_bound(tree_node*)
+	gcc/tree.cc:13491
+0x198386b dump_generic_node(pretty_printer*, tree_node*, int, dump_flag, bool)
+	gcc/tree-pretty-print.cc:3041
+0x1992537 print_declaration(pretty_printer*, tree_node*, int, dump_flag)
+	gcc/tree-pretty-print.cc:4710
+0x1471612 dump_gimple_bind
+	gcc/gimple-pretty-print.cc:1208
+0x14716a3 dump_gimple_seq
+	gcc/gimple-pretty-print.cc:213
+0x14716a3 dump_gimple_bind
+	gcc/gimple-pretty-print.cc:1214
+0x146f5e3 dump_gimple_seq
+	gcc/gimple-pretty-print.cc:213
+0x146f5e3 print_gimple_seq(_IO_FILE*, gimple*, int, dump_flag)
+	gcc/gimple-pretty-print.cc:229
+0x18d3de1 dump_function_to_file(tree_node*, _IO_FILE*, dump_flag)
+	gcc/tree-cfg.cc:8517
