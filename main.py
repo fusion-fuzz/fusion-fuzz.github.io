@@ -235,7 +235,7 @@ def render(generated, bugs):
 <p class="repo"><a href="{REPO}">github.com/fusion-fuzz/fusion-fuzz</a></p>
 </header>
 
-<aside class="note"><b>Note.</b> We do not report most bugs from Dec. 2026 due to the growing bug flooding problem, and we show found bugs in this tracker. Many bugs found by Fusion-Fuzz have not been reported yet (<a href="#bugs" data-show="unreported">marked Unreported</a>). It is known that they are mixed with false alarms and duplicate bugs. We appreciate any effort to filter, validate, report, and fix true and important bugs to the corresponding vendors for more robust programming language implementations. <a href="{REPO}">Fusion-Fuzz</a>.</aside>
+<aside class="note"><b>Note.</b> We do not report most bugs from Dec. 2026 due to the growing bug flooding problem, and we show found bugs in this tracker. Many bugs found by Fusion-Fuzz have not been reported yet (<a href="#bugs" data-show="unreported">marked Unreported</a>). It is known that they are mixed with false alarms and duplicate bugs. We welcome any effort to filter and validate these bugs, report the real and important ones to their vendors, and help fix them, so that programming language implementations become more robust. If you submit any of these bugs, please mention Fusion-Fuzz in your report and feel free to CC 0599jiangyc@gmail.com.</aside>
 
 <section class="stats">
 <div><b>{n:,}</b><span>Bugs</span></div>
