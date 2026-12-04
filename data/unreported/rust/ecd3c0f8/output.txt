@@ -1,0 +1,25 @@
+thread 'rustc' panicked at compiler/rustc_symbol_mangling/src/v0.rs:430:13:
+should not be mangling partially substituted polymorphic instance: DefId(0:7 ~ t[dcba]::{impl#0}) [F/#0]
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+   1: core::panicking::panic_fmt
+   2: <rustc_symbol_mangling::v0::V0SymbolMangler as rustc_middle::ty::print::Printer>::print_impl_path
+   3: <rustc_symbol_mangling::v0::V0SymbolMangler as rustc_middle::ty::print::Printer>::default_print_def_path
+   4: <rustc_symbol_mangling::v0::V0SymbolMangler as rustc_middle::ty::print::Printer>::print_def_path
+  ...
+  13: <rustc_symbol_mangling::v0::V0SymbolMangler as rustc_middle::ty::print::Printer>::print_type
+  ...
+  25: rustc_symbol_mangling::v0::mangle
+  26: rustc_symbol_mangling::compute_symbol_name::<rustc_symbol_mangling::symbol_name_provider::{closure#0}>
+  27: rustc_symbol_mangling::symbol_name_provider
+  30: <rustc_middle::ty::context::TyCtxt>::symbol_name
+  31: rustc_codegen_llvm::coverageinfo::mapgen::unused::gather_unused_function_instances::{closure#3}
+  41: rustc_codegen_llvm::coverageinfo::mapgen::unused::gather_unused_function_instances
+  42: rustc_codegen_llvm::coverageinfo::mapgen::unused::prepare_covfun_records_for_unused_functions
+  43: rustc_codegen_llvm::coverageinfo::mapgen::finalize
+
+error: the compiler unexpectedly panicked. This is a bug
+
+query stack during panic:
+#0 [symbol_name] computing the symbol for `<impl at t.rs:23:1: 23:35>::b`
+end of query stack

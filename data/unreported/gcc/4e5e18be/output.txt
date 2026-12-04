@@ -1,0 +1,29 @@
+during IPA pass: analyzer
+t.c: In function 'f':
+t.c:6:3: internal compiler error: tree check: expected none of record_type or union_type or qual_union_type or array_type, have record_type in const_binop, at fold-const.cc:1838
+    6 |   __atomic_fetch_add (p, 1, 0);
+      |   ^~~~~~~~~~~~~~~~~~
+0x2ca0bdb internal_error(char const*, ...)
+	gcc/diagnostic-global-context.cc:787
+0x9e93af tree_not_check_failed(tree_node const*, char const*, int, char const*, ...)
+	gcc/tree.cc:9431
+0x8a534a const_binop(tree_code, tree_node*, tree_node*, tree_node*)
+	gcc/fold-const.cc:1838
+0x104a80a fold_binary_loc(unsigned long, tree_code, tree_node*, tree_node*, tree_node*)
+	gcc/fold-const.cc:11019
+0x1a27b7a ana::region_model_manager::maybe_fold_binop(tree_node*, tree_code, ana::svalue const*, ana::svalue const*)
+	gcc/analyzer/region-model-manager.cc:671
+0x1a288ba ana::region_model_manager::get_or_create_binop(tree_node*, tree_code, ana::svalue const*, ana::svalue const*)
+	gcc/analyzer/region-model-manager.cc:991
+0x1a28201 ana::region_model_manager::maybe_fold_binop(tree_node*, tree_code, ana::svalue const*, ana::svalue const*)
+	gcc/analyzer/region-model-manager.cc:868
+0x1a288ba ana::region_model_manager::get_or_create_binop(tree_node*, tree_code, ana::svalue const*, ana::svalue const*)
+	gcc/analyzer/region-model-manager.cc:991
+0x19d3d5e ana::kf_atomic_fetch_op::impl_call_pre(ana::call_details const&) const
+	gcc/analyzer/kf.cc:215
+0x1a099b6 ana::region_model::on_call_pre(gcall const&, ana::region_model_context*)
+	gcc/analyzer/region-model.cc:2222
+0x1a0b4ff ana::region_model::on_stmt_pre(gimple const*, bool*, ana::region_model_context*)
+	gcc/analyzer/region-model.cc:1624
+0x19ba00f ana::exploded_graph::process_node(ana::exploded_node*)
+	gcc/analyzer/engine.cc:3692

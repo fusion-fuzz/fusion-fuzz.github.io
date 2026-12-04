@@ -1,0 +1,22 @@
+t.c:2:14: warning: call-clobbered register used for global register variable
+    2 | register vec c asm ("xmm7");
+      |              ^
+during RTL pass: expand
+t.c: In function 'test':
+t.c:4:26: internal compiler error: in expand_assignment, at expr.cc:6143
+    4 | void test (int x) { c[x] = 1; }
+      |                     ~~~~~^~~
+0x2ca0bdb internal_error(char const*, ...)
+	gcc/diagnostic-global-context.cc:787
+0xcd27ea fancy_abort(char const*, int, char const*)
+	gcc/diagnostics/context.cc:1813
+0x89a32b expand_assignment(tree_node*, tree_node*, bool)
+	gcc/expr.cc:6143
+0xeb6e0e expand_gimple_stmt_1
+	gcc/cfgexpand.cc:4349
+0xeb6e0e expand_gimple_stmt
+	gcc/cfgexpand.cc:4430
+0xebd47e expand_gimple_basic_block
+	gcc/cfgexpand.cc:6549
+0xebf327 execute
+	gcc/cfgexpand.cc:7300

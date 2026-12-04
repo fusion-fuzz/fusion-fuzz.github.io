@@ -1,0 +1,23 @@
+<source>:3:9: error: pack declaration outside of template
+    3 |   auto [...e] = C();
+      |         ^
+clang++: clang/include/clang/AST/TypeNodes.inc:66: clang::TypeInfo clang::ASTContext::getTypeInfoImpl(const clang::Type*) const: Assertion `!T->isDependentType() && "should not see dependent types here"' failed.
+Stack dump:
+0.	Program arguments: clang++ -fsyntax-only -std=c++26 <source>
+1.	<source>:4:13: current parser token ')'
+2.	<source>:2:10: parsing function body 'f'
+3.	<source>:2:10: in compound statement ('{}')
+#10 clang::ASTContext::getTypeInfoImpl(clang::Type const*) const
+#11 clang::ASTContext::getTypeInfo(clang::Type const*) const
+#12 clang::ASTContext::getTypeInfoInChars(clang::Type const*) const
+#13 clang::ASTContext::getTypeInfoInChars(clang::QualType) const
+#14 (anonymous namespace)::ItaniumRecordLayoutBuilder::LayoutField(clang::FieldDecl const*, bool)
+#15 (anonymous namespace)::ItaniumRecordLayoutBuilder::LayoutFields(clang::RecordDecl const*)
+#16 clang::ASTContext::getASTRecordLayout(clang::RecordDecl const*) const
+#17 clang::ASTContext::getTypeInfoImpl(clang::Type const*) const
+#18 clang::ASTContext::getTypeInfo(clang::Type const*) const
+#19 clang::ASTContext::getTypeAlignInChars(clang::QualType) const
+#20 clang::Sema::CheckArgAlignment(clang::SourceLocation, clang::NamedDecl*, llvm::StringRef, clang::QualType, clang::QualType)
+#21 clang::Sema::CheckFunctionCall(clang::FunctionDecl*, clang::CallExpr*, clang::FunctionProtoType const*)
+#22 clang::Sema::BuildCallToObjectOfClassType(clang::Scope*, clang::Expr*, clang::SourceLocation, llvm::MutableArrayRef<clang::Expr*>, clang::SourceLocation)
+#23 clang::Sema::BuildCallExpr(clang::Scope*, clang::Expr*, clang::SourceLocation, llvm::MutableArrayRef<clang::Expr*>, clang::SourceLocation, clang::Expr*, bool, bool)

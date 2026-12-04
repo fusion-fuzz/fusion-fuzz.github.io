@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fusion-Fuzz Bugs</title>
-<meta name="description" content="1,897 bugs found by Fusion-Fuzz in compilers and language runtimes.">
+<meta name="description" content="1,902 bugs found by Fusion-Fuzz in compilers and language runtimes.">
 <style>
 :root {
   --bg: #ffffff; --fg: #1f2328; --muted: #656d76; --line: #d8dee4; --soft: #f6f8fa; --hover: #f3f5f7;
@@ -97,25 +97,25 @@ footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
 <aside class="note"><b>Note.</b> We do not report most bugs from Dec. 2026 due to the growing bug flooding problem, and we show found bugs in this tracker. Many bugs found by Fusion-Fuzz have not been reported yet (<a href="#bugs" data-show="unreported">marked Unreported</a>). It is known that they are mixed with false alarms and duplicate bugs. We welcome any effort to filter and validate these bugs, report the real and important ones to their vendors, and help fix them, so that programming language implementations become more robust. If you submit any of these bugs, please mention Fusion-Fuzz in your report and feel free to CC 0599jiangyc@gmail.com.</aside>
 
 <section class="stats">
-<div><b>1,897</b><span>Bugs</span></div>
+<div><b>1,902</b><span>Bugs</span></div>
 <div><b>498</b><span>Reported</span></div>
-<div><b>260</b><span>Fixed</span></div>
-<div><b>146</b><span>Confirmed</span></div>
+<div><b>261</b><span>Fixed</span></div>
+<div><b>145</b><span>Confirmed</span></div>
 </section>
 
 <h2>By project</h2>
 <table id="ptable">
 <thead><tr><th>Project</th><th>Bugs</th><th>Reported</th><th>Fixed</th><th>Confirmed</th><th>Unreported</th></tr></thead>
 <tbody>
-<tr data-p="Clang"><td><a href="#bugs">Clang</a></td><td>490</td><td>59</td><td>16</td><td>35</td><td>431</td></tr>
-<tr data-p="GCC"><td><a href="#bugs">GCC</a></td><td>243</td><td>59</td><td>7</td><td>19</td><td>184</td></tr>
+<tr data-p="Clang"><td><a href="#bugs">Clang</a></td><td>491</td><td>59</td><td>16</td><td>35</td><td>432</td></tr>
+<tr data-p="GCC"><td><a href="#bugs">GCC</a></td><td>245</td><td>59</td><td>7</td><td>19</td><td>186</td></tr>
 <tr data-p="XLA"><td><a href="#bugs">XLA</a></td><td>234</td><td>19</td><td>12</td><td>6</td><td>215</td></tr>
 <tr data-p="LFortran"><td><a href="#bugs">LFortran</a></td><td>195</td><td>23</td><td>17</td><td>3</td><td>172</td></tr>
-<tr data-p="Swift"><td><a href="#bugs">Swift</a></td><td>148</td><td>51</td><td>18</td><td>12</td><td>97</td></tr>
+<tr data-p="Swift"><td><a href="#bugs">Swift</a></td><td>149</td><td>51</td><td>18</td><td>12</td><td>98</td></tr>
 <tr data-p="PHP"><td><a href="#bugs">PHP</a></td><td>112</td><td>75</td><td>58</td><td>14</td><td>37</td></tr>
-<tr data-p="Rust"><td><a href="#bugs">Rust</a></td><td>107</td><td>11</td><td>7</td><td>2</td><td>96</td></tr>
+<tr data-p="Rust"><td><a href="#bugs">Rust</a></td><td>108</td><td>11</td><td>7</td><td>2</td><td>97</td></tr>
 <tr data-p="Flang"><td><a href="#bugs">Flang</a></td><td>90</td><td>38</td><td>10</td><td>19</td><td>52</td></tr>
-<tr data-p="MLIR"><td><a href="#bugs">MLIR</a></td><td>63</td><td>41</td><td>30</td><td>8</td><td>22</td></tr>
+<tr data-p="MLIR"><td><a href="#bugs">MLIR</a></td><td>63</td><td>41</td><td>31</td><td>7</td><td>22</td></tr>
 <tr data-p="CPython"><td><a href="#bugs">CPython</a></td><td>59</td><td>53</td><td>40</td><td>13</td><td>6</td></tr>
 <tr data-p="Triton"><td><a href="#bugs">Triton</a></td><td>24</td><td>7</td><td>7</td><td>0</td><td>17</td></tr>
 <tr data-p="Go"><td><a href="#bugs">Go</a></td><td>22</td><td>10</td><td>9</td><td>1</td><td>12</td></tr>
@@ -137,13 +137,13 @@ footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
 <div class="tools">
 <input id="q" type="search" placeholder="Search title, issue number or ID" aria-label="Search">
 <select id="fp" aria-label="Project"><option value="">All projects</option>
-<option value="Clang">Clang (490)</option>
-<option value="GCC">GCC (243)</option>
+<option value="Clang">Clang (491)</option>
+<option value="GCC">GCC (245)</option>
 <option value="XLA">XLA (234)</option>
 <option value="LFortran">LFortran (195)</option>
-<option value="Swift">Swift (148)</option>
+<option value="Swift">Swift (149)</option>
 <option value="PHP">PHP (112)</option>
-<option value="Rust">Rust (107)</option>
+<option value="Rust">Rust (108)</option>
 <option value="Flang">Flang (90)</option>
 <option value="MLIR">MLIR (63)</option>
 <option value="CPython">CPython (59)</option>
@@ -162,14 +162,34 @@ footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
 <option value="R">R (3)</option>
 </select>
 <select id="fs" aria-label="Status"><option value="">All statuses</option>
-<option value="reported">Reported (498)</option><option value="fixed">Fixed (260)</option><option value="confirmed">Confirmed (146)</option><option value="open">Open (92)</option><option value="unreported">Unreported (1399)</option>
+<option value="reported">Reported (498)</option><option value="fixed">Fixed (261)</option><option value="confirmed">Confirmed (145)</option><option value="open">Open (92)</option><option value="unreported">Unreported (1404)</option>
 </select>
-<span class="count" id="count">1,897 bugs</span>
+<span class="count" id="count">1,902 bugs</span>
 </div>
 <div class="list" id="list">
+<details class="bug" id="swift-4db0de9e" data-p="Swift" data-s="unreported" data-q="swift  swift-4db0de9e [silgen] &quot;unhandled transform?&quot; unreachable in createvalueconversionthunk when upcasting a dictionary of closures keyed by a resilient type (-enable-library-evolution)" data-dir="data/unreported/swift/4db0de9e" data-files="{&quot;reproducer&quot;: &quot;reproducer.swift&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="swift">
+<summary><span class="st st-unreported">Unreported</span><span class="pj">Swift</span><span class="tt">[SILGen] &quot;Unhandled transform?&quot; UNREACHABLE in createValueConversionThunk when upcasting a Dictionary of closures keyed by a resilient type (-enable-library-evolution)</span><span class="dt">2026-12-04</span></summary>
+<div class="det"><p class="meta"><span>Not reported yet</span><span>Found 2026-12-04</span><span>Files: <a href="data/unreported/swift/4db0de9e/reproducer.swift">reproducer.swift</a> · <a href="data/unreported/swift/4db0de9e/command.txt">command.txt</a> · <a href="data/unreported/swift/4db0de9e/output.txt">output.txt</a></span></p><div class="slot"></div></div>
+</details>
+<details class="bug" id="gcc-4e5e18be" data-p="GCC" data-s="unreported" data-q="gcc  gcc-4e5e18be [17 regression] ice: tree check: expected none of record_type or union_type or qual_union_type or array_type, have record_type in const_binop, at fold-const.cc:1838 with -fanalyzer and __atomic_fetch_add on a struct member" data-dir="data/unreported/gcc/4e5e18be" data-files="{&quot;reproducer&quot;: &quot;reproducer.c&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="c">
+<summary><span class="st st-unreported">Unreported</span><span class="pj">GCC</span><span class="tt">[17 Regression] ICE: tree check: expected none of record_type or union_type or qual_union_type or array_type, have record_type in const_binop, at fold-const.cc:1838 with -fanalyzer and __atomic_fetch_add on a struct member</span><span class="dt">2026-12-04</span></summary>
+<div class="det"><p class="meta"><span>Not reported yet</span><span>Found 2026-12-04</span><span>Files: <a href="data/unreported/gcc/4e5e18be/reproducer.c">reproducer.c</a> · <a href="data/unreported/gcc/4e5e18be/command.txt">command.txt</a> · <a href="data/unreported/gcc/4e5e18be/output.txt">output.txt</a></span></p><div class="slot"></div></div>
+</details>
+<details class="bug" id="rust-ecd3c0f8" data-p="Rust" data-s="unreported" data-q="rust  rust-ecd3c0f8 ice: `should not be mangling partially substituted polymorphic instance` with `-cinstrument-coverage` when an impl header names an atpit whose hidden type is a closure from another generic impl" data-dir="data/unreported/rust/ecd3c0f8" data-files="{&quot;reproducer&quot;: &quot;reproducer.rs&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="rust">
+<summary><span class="st st-unreported">Unreported</span><span class="pj">Rust</span><span class="tt">ICE: `should not be mangling partially substituted polymorphic instance` with `-Cinstrument-coverage` when an impl header names an ATPIT whose hidden type is a closure from another generic impl</span><span class="dt">2026-12-03</span></summary>
+<div class="det"><p class="meta"><span>Not reported yet</span><span>Found 2026-12-03</span><span>Files: <a href="data/unreported/rust/ecd3c0f8/reproducer.rs">reproducer.rs</a> · <a href="data/unreported/rust/ecd3c0f8/command.txt">command.txt</a> · <a href="data/unreported/rust/ecd3c0f8/output.txt">output.txt</a></span></p><div class="slot"></div></div>
+</details>
+<details class="bug" id="gcc-d77d97ff" data-p="GCC" data-s="unreported" data-q="gcc  gcc-d77d97ff ice in expand_assignment, at expr.cc:6143 storing to a variable index of a redeclared global register vector variable" data-dir="data/unreported/gcc/d77d97ff" data-files="{&quot;reproducer&quot;: &quot;reproducer.c&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="c">
+<summary><span class="st st-unreported">Unreported</span><span class="pj">GCC</span><span class="tt">ICE in expand_assignment, at expr.cc:6143 storing to a variable index of a redeclared global register vector variable</span><span class="dt">2026-12-03</span></summary>
+<div class="det"><p class="meta"><span>Not reported yet</span><span>Found 2026-12-03</span><span>Files: <a href="data/unreported/gcc/d77d97ff/reproducer.c">reproducer.c</a> · <a href="data/unreported/gcc/d77d97ff/output.txt">output.txt</a></span></p><div class="slot"></div></div>
+</details>
 <details class="bug" id="gcc-8d2e1be9" data-p="GCC" data-s="unreported" data-q="gcc  gcc-8d2e1be9 [17 regression] ice: verify_gimple failed (&#x27;.clz&#x27; call with an argument that is not unsigned integer) in ifcvt when __builtin_clz is redeclared with an int parameter" data-dir="data/unreported/gcc/8d2e1be9" data-files="{&quot;reproducer&quot;: &quot;reproducer.c&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="c">
 <summary><span class="st st-unreported">Unreported</span><span class="pj">GCC</span><span class="tt">[17 Regression] ICE: verify_gimple failed (&#x27;.CLZ&#x27; call with an argument that is not unsigned integer) in ifcvt when __builtin_clz is redeclared with an int parameter</span><span class="dt">2026-12-03</span></summary>
 <div class="det"><p class="meta"><span>Not reported yet</span><span>Found 2026-12-03</span><span>Files: <a href="data/unreported/gcc/8d2e1be9/reproducer.c">reproducer.c</a> · <a href="data/unreported/gcc/8d2e1be9/command.txt">command.txt</a> · <a href="data/unreported/gcc/8d2e1be9/output.txt">output.txt</a></span></p><div class="slot"></div></div>
+</details>
+<details class="bug" id="clang-615a824c" data-p="Clang" data-s="unreported" data-q="clang  clang-615a824c [clang] assertion `!t-&gt;isdependenttype() &amp;&amp; &quot;should not see dependent types here&quot;&#x27; failed when calling a lambda that captures a structured binding pack declared outside a template" data-dir="data/unreported/clang/615a824c" data-files="{&quot;reproducer&quot;: &quot;reproducer.cpp&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="cpp">
+<summary><span class="st st-unreported">Unreported</span><span class="pj">Clang</span><span class="tt">[clang] Assertion `!T-&gt;isDependentType() &amp;&amp; &quot;should not see dependent types here&quot;&#x27; failed when calling a lambda that captures a structured binding pack declared outside a template</span><span class="dt">2026-12-03</span></summary>
+<div class="det"><p class="meta"><span>Not reported yet</span><span>Found 2026-12-03</span><span>Files: <a href="data/unreported/clang/615a824c/reproducer.cpp">reproducer.cpp</a> · <a href="data/unreported/clang/615a824c/command.txt">command.txt</a> · <a href="data/unreported/clang/615a824c/output.txt">output.txt</a></span></p><div class="slot"></div></div>
 </details>
 <details class="bug" id="rust-1690ffac" data-p="Rust" data-s="unreported" data-q="rust  rust-1690ffac ice: unsafe precondition violated (`slice::from_raw_parts_mut` with a null pointer) in `demangle_callback` when `--emit=llvm-ir` prints an unnamed function" data-dir="data/unreported/rust/1690ffac" data-files="{&quot;reproducer&quot;: &quot;reproducer.rs&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="rust">
 <summary><span class="st st-unreported">Unreported</span><span class="pj">Rust</span><span class="tt">ICE: unsafe precondition violated (`slice::from_raw_parts_mut` with a null pointer) in `demangle_callback` when `--emit=llvm-ir` prints an unnamed function</span><span class="dt">2026-12-02</span></summary>
@@ -715,8 +735,8 @@ footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
 <summary><span class="st st-fixed">Fixed</span><span class="pj">MLIR</span><span class="tt">[MLIR] `llvm.mlir.ifunc` whose resolver symbol does not exist asserts in `IFuncOp::verifySymbolUses`: `dyn_cast on a non-existent value`</span><span class="dt">2026-11-06</span></summary>
 <div class="det"><p class="meta"><a href="https://github.com/llvm/llvm-project/issues/239605" rel="noopener">llvm/llvm-project #239605</a><span>Reported 2026-11-06</span><span>Files: <a href="data/mlir/239605/reproducer.mlir">reproducer.mlir</a> · <a href="data/mlir/239605/output.txt">output.txt</a></span></p><div class="slot"></div></div>
 </details>
-<details class="bug" id="mlir-239603" data-p="MLIR" data-s="confirmed" data-q="mlir llvm/llvm-project #239603 mlir-239603 [mlir] `launchfuncop::verifysymboluses` dereferences a null symbol table when the launch sits inside an unregistered region op" data-dir="data/mlir/239603" data-files="{&quot;reproducer&quot;: &quot;reproducer.mlir&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="mlir">
-<summary><span class="st st-confirmed">Confirmed</span><span class="pj">MLIR</span><span class="tt">[MLIR] `LaunchFuncOp::verifySymbolUses` dereferences a null symbol table when the launch sits inside an unregistered region op</span><span class="dt">2026-11-06</span></summary>
+<details class="bug" id="mlir-239603" data-p="MLIR" data-s="fixed" data-q="mlir llvm/llvm-project #239603 mlir-239603 [mlir] `launchfuncop::verifysymboluses` dereferences a null symbol table when the launch sits inside an unregistered region op" data-dir="data/mlir/239603" data-files="{&quot;reproducer&quot;: &quot;reproducer.mlir&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="mlir">
+<summary><span class="st st-fixed">Fixed</span><span class="pj">MLIR</span><span class="tt">[MLIR] `LaunchFuncOp::verifySymbolUses` dereferences a null symbol table when the launch sits inside an unregistered region op</span><span class="dt">2026-11-06</span></summary>
 <div class="det"><p class="meta"><a href="https://github.com/llvm/llvm-project/issues/239603" rel="noopener">llvm/llvm-project #239603</a><span>Reported 2026-11-06</span><span>Files: <a href="data/mlir/239603/reproducer.mlir">reproducer.mlir</a> · <a href="data/mlir/239603/output.txt">output.txt</a></span></p><div class="slot"></div></div>
 </details>
 <details class="bug" id="mlir-239600" data-p="MLIR" data-s="fixed" data-q="mlir llvm/llvm-project #239600 mlir-239600 [mlir] bytecode writer dereferences a null `stringattr` for a `#llvm.di_basic_type` without `name` (`--emit-bytecode`, `--verify-roundtrip`)" data-dir="data/mlir/239600" data-files="{&quot;reproducer&quot;: &quot;reproducer.mlir&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="mlir">
@@ -7761,7 +7781,7 @@ footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
 
 <footer>
 <p><b>Fixed</b>: closed upstream as completed or resolved as fixed. <b>Confirmed</b>: acknowledged by a maintainer (label, assignee, linked pull request, or developer comment). <b>Open</b>: reported, no response yet. <b>Unreported</b>: not reported yet; deduplicated by crash signature (assertion, ICE location, sanitizer report or panic site) and not checked by hand, so some may already be known upstream.</p>
-<p>Updated 2026-12-01. Machine-readable lists: <a href="data/bugs.json">data/bugs.json</a>, <a href="data/unreported.json">data/unreported.json</a>.</p>
+<p>Updated 2026-12-04. Machine-readable lists: <a href="data/bugs.json">data/bugs.json</a>, <a href="data/unreported.json">data/unreported.json</a>.</p>
 </footer>
 </div>
 <script>

@@ -1,0 +1,20 @@
+[cleanup] %0 = argument of bb0 : $K
+Unhandled transform?
+UNREACHABLE executed at swift/lib/SILGen/SILGenPoly.cpp:824!
+Stack dump:
+0.	Program arguments: swift-frontend -emit-silgen -enable-library-evolution t.swift -o /dev/null
+1.	Swift version 6.5-dev (LLVM 9e684932cf5fb40, Swift 1771fb2de72dd1b)
+2.	Compiling with effective version 5.10
+3.	While evaluating request ASTLoweringRequest(Lowering AST to SIL for module null)
+4.	While silgen visitDecl 'f(_:)' (at t.swift:2:1)
+5.	While silgen emitFunction SIL function "@$s4null1fySDyAA1KOSiSgycGSDyADSiycGF".
+ for 'f(_:)' (at t.swift:2:1)
+ #8 (anonymous namespace)::Transform::transform(swift::Lowering::ManagedValue, swift::Lowering::AbstractionPattern, swift::CanType, swift::Lowering::AbstractionPattern, swift::CanType, swift::SILType, swift::Lowering::SGFContext) SILGenPoly.cpp
+ #9 swift::Lowering::SILGenFunction::emitTransformedValue(swift::SILLocation, swift::Lowering::ManagedValue, swift::CanType, swift::CanType, swift::Lowering::SGFContext)
+#10 createValueConversionThunk(swift::Lowering::SILGenFunction&, swift::SILLocation, swift::CanType, swift::CanType) SILGenExpr.cpp
+#11 swift::Lowering::SILGenFunction::emitCollectionConversion(swift::SILLocation, swift::CanType, swift::CanType, swift::Lowering::ManagedValue, swift::Lowering::SILGenFunction::CollectionCastKind, swift::Lowering::SGFContext)
+#12 (anonymous namespace)::RValueEmitter::visitCollectionUpcastConversionExpr(swift::CollectionUpcastConversionExpr*, swift::Lowering::SGFContext) SILGenExpr.cpp
+#13 swift::ASTVisitor<(anonymous namespace)::RValueEmitter, ...>::visit(swift::Expr*, swift::Lowering::SGFContext) SILGenExpr.cpp
+#14 swift::Lowering::SILGenFunction::emitRValue(swift::Expr*, swift::Lowering::SGFContext)
+#15 swift::Lowering::SILGenFunction::emitReturnExpr(swift::SILLocation, swift::Expr*)
+#19 swift::Lowering::SILGenFunction::emitFunction(swift::FuncDecl*)
