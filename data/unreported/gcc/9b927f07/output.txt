@@ -1,0 +1,25 @@
+during IPA pass: analyzer
+t.cc: In function 'void f(char*)':
+t.cc:5:11: internal compiler error: in intersects_p, at analyzer/concrete-ranges.cc:184
+    5 |   strncpy (p, "ab" + 1, 0);
+      |   ~~~~~~~~^~~~~~~~~~~~~~~~
+0x3042d9b internal_error(char const*, ...)
+	gcc/diagnostic-global-context.cc:787
+0xddb276 fancy_abort(char const*, int, char const*)
+	gcc/diagnostics/context.cc:1813
+0x2eb67ba ana::concrete::range<ana::integer_with_unit<ana::units::bit> >::intersects_p(ana::concrete::range<ana::integer_with_unit<ana::units::bit> > const&, ana::concrete::range<ana::integer_with_unit<ana::units::bit> >*) const
+	gcc/analyzer/concrete-ranges.cc:184
+0x1e237cc ana::symbolic::pending_bit_vector::on_concrete_mapping(ana::concrete::range<ana::integer_with_unit<ana::units::bit> > const&, ana::symbolic::bit_vector const&, ana::concrete::range<ana::integer_with_unit<ana::units::bit> > const&)
+	gcc/analyzer/symbolic-bit-contents.cc:1360
+0x1e0a606 ana::symbolic::concrete_bit_overlay::get_concrete_bits(ana::concrete::range<ana::integer_with_unit<ana::units::bit> > const&) const
+	gcc/analyzer/symbolic-bit-contents.cc:1423
+0x1e0aabe ana::symbolic::concrete_bit_overlay::get_bits(ana::symbolic::range<ana::integer_with_unit<ana::units::bit> > const&) const
+	gcc/analyzer/symbolic-bit-contents.cc:1064
+0x1dedad0 ana::store::get_bits(ana::symbolic::memory_range const&, ana::baseline_state) const
+	gcc/analyzer/store.cc:1232
+0x1da04c1 ana::region_model::read_bytes(ana::symbolic::pointer, tree_node*, ana::symbolic::scalar<ana::integer_with_unit<ana::units::byte> > const&, ana::region_model_context*) const
+	gcc/analyzer/region-model.cc:4395
+0x1d65a4d update_model
+	gcc/analyzer/kf.cc:2426
+0x1d51a4f ana::exploded_graph::process_node(ana::exploded_node*)
+	gcc/analyzer/engine.cc:3692

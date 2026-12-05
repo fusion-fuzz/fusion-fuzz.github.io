@@ -1,0 +1,29 @@
+t.cc: In function 'void f(const void*)':
+t.cc:8:10: warning: stack-based buffer overflow [CWE-121] [-Wanalyzer-out-of-bounds]
+    8 |   memcpy (buf, s, n < 10 ? 10 : n);
+      |   ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+...
+during IPA pass: analyzer
+t.cc:8:10: internal compiler error: Segmentation fault
+0x3042d9b internal_error(char const*, ...)
+	gcc/diagnostic-global-context.cc:787
+0x1896203 crash_signal
+	gcc/toplev.cc:325
+0x1d93c64 ana::print_expr_for_user(pretty_printer*, tree_node*)
+	gcc/analyzer/region-model.cc:136
+0x1d8f366 ana::decl_region::make_markup_node(ana::symbolic::markup_context&) const
+	gcc/analyzer/region.cc:1443
+0x1e2573e ana::symbolic::conjured_bit_vector::make_markup_node(ana::symbolic::markup_context&) const
+	gcc/analyzer/symbolic-bit-vectors.cc:1024
+0x1dfdc96 ana::svalue_from_bit_vector::make_markup_node(ana::symbolic::markup_context&) const
+	gcc/analyzer/svalue.cc:1743
+0x1dfef54 ana::binop_svalue::make_markup_node(ana::symbolic::markup_context&) const
+	gcc/analyzer/svalue.cc:1576
+0x1e573b6 ana::symbolic::scalar_from_svalue<ana::integer_with_unit<ana::units::byte> >::make_markup_node(ana::symbolic::markup_context&) const
+	gcc/analyzer/symbolic-scalars.cc:1249
+0x2e8c549 ana::bit_size_expr::maybe_get_formatted_str(text_art::style_manager&, ana::region_model const&, char const*, char const*, char const*, char const*, char const*, char const*) const
+	gcc/analyzer/access-diagram.cc:340
+0x2e97160 ana::accessed_region_spatial_item::get_label_string(text_art::style_manager&) const
+	gcc/analyzer/access-diagram.cc:1685
+0x2ea27f8 ana::symbolic_buffer_overflow::emit(ana::diagnostic_emission_context&)
+	gcc/analyzer/bounds-checking.cc:1038

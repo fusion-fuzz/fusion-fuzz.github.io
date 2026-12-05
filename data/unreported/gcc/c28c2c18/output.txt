@@ -1,0 +1,25 @@
+during RTL pass: expand
+t.c: In function 'foo':
+t.c:5:3: internal compiler error: in int_mode_for_mode, at stor-layout.cc:408
+    5 |   __asm ("" : "+T" (b));
+      |   ^~~~~
+0x2ca0bdb internal_error(char const*, ...)
+	gcc/diagnostic-global-context.cc:787
+0xcd27ea fancy_abort(char const*, int, char const*)
+	gcc/diagnostics/context.cc:1813
+0x96a6c0 int_mode_for_mode(machine_mode)
+	gcc/stor-layout.cc:408
+0xff5bcd emit_move_via_integer
+	gcc/expr.cc:4263
+0x100e572 emit_move_insn_1(rtx_def*, rtx_def*)
+	gcc/expr.cc:4630
+0x100e934 emit_move_insn(rtx_def*, rtx_def*)
+	gcc/expr.cc:4772
+0xfdd803 force_reg(machine_mode, rtx_def*)
+	gcc/explow.cc:691
+0xeaf5a4 expand_asm_stmt
+	gcc/cfgexpand.cc:3792
+0xeb6d91 expand_gimple_stmt_1
+	gcc/cfgexpand.cc:4280
+0xebd47e expand_gimple_basic_block
+	gcc/cfgexpand.cc:6549

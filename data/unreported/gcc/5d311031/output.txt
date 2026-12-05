@@ -1,0 +1,23 @@
+t.c:2:26: internal compiler error: in tagged_types_tu_compatible_p, at c/c-typeck.cc:2146
+    2 | struct B { int n; struct { char c; char fam[] __attribute__ ((counted_by (n))); }; };
+      |                          ^
+0x2ca0bdb internal_error(char const*, ...)
+	gcc/diagnostic-global-context.cc:787
+0xcd27ea fancy_abort(char const*, int, char const*)
+	gcc/diagnostics/context.cc:1813
+0x812836 tagged_types_tu_compatible_p
+	gcc/c/c-typeck.cc:2146
+0x812836 comptypes_internal
+	gcc/c/c-typeck.cc:1912
+0xd1a7a7 comptypes_equiv_p(tree_node*, tree_node*)
+	gcc/c/c-typeck.cc:1735
+0xd0be30 c_struct_hasher::equal(tree_node*, tree_node*)
+	gcc/c/c-decl.cc:674
+0xd0be30 hash_table<c_struct_hasher, false, xcallocator>::find_slot_with_hash(tree_node* const&, unsigned int, insert_option)
+	gcc/hash-table.h:1063
+0xd07f2e finish_struct(unsigned long, tree_node*, tree_node*, tree_node*, c_struct_parse_info*, tree_node**)
+	gcc/c/c-decl.cc:10050
+0xd61048 c_parser_struct_or_union_specifier
+	gcc/c/c-parser.cc:4549
+0xd5eed3 c_parser_struct_declaration
+	gcc/c/c-parser.cc:4645

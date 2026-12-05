@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fusion-Fuzz Bugs</title>
-<meta name="description" content="1,902 bugs found by Fusion-Fuzz in compilers and language runtimes.">
+<meta name="description" content="1,908 bugs found by Fusion-Fuzz in compilers and language runtimes.">
 <style>
 :root {
   --bg: #ffffff; --fg: #1f2328; --muted: #656d76; --line: #d8dee4; --soft: #f6f8fa; --hover: #f3f5f7;
@@ -97,7 +97,7 @@ footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
 <aside class="note"><b>Note.</b> We do not report most bugs from Dec. 2026 due to the growing bug flooding problem, and we show found bugs in this tracker. Many bugs found by Fusion-Fuzz have not been reported yet (<a href="#bugs" data-show="unreported">marked Unreported</a>). It is known that they are mixed with false alarms and duplicate bugs. We welcome any effort to filter and validate these bugs, report the real and important ones to their vendors, and help fix them, so that programming language implementations become more robust. If you submit any of these bugs, please mention Fusion-Fuzz in your report and feel free to CC 0599jiangyc@gmail.com.</aside>
 
 <section class="stats">
-<div><b>1,902</b><span>Bugs</span></div>
+<div><b>1,908</b><span>Bugs</span></div>
 <div><b>498</b><span>Reported</span></div>
 <div><b>261</b><span>Fixed</span></div>
 <div><b>145</b><span>Confirmed</span></div>
@@ -108,7 +108,7 @@ footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
 <thead><tr><th>Project</th><th>Bugs</th><th>Reported</th><th>Fixed</th><th>Confirmed</th><th>Unreported</th></tr></thead>
 <tbody>
 <tr data-p="Clang"><td><a href="#bugs">Clang</a></td><td>491</td><td>59</td><td>16</td><td>35</td><td>432</td></tr>
-<tr data-p="GCC"><td><a href="#bugs">GCC</a></td><td>245</td><td>59</td><td>7</td><td>19</td><td>186</td></tr>
+<tr data-p="GCC"><td><a href="#bugs">GCC</a></td><td>251</td><td>59</td><td>7</td><td>19</td><td>192</td></tr>
 <tr data-p="XLA"><td><a href="#bugs">XLA</a></td><td>234</td><td>19</td><td>12</td><td>6</td><td>215</td></tr>
 <tr data-p="LFortran"><td><a href="#bugs">LFortran</a></td><td>195</td><td>23</td><td>17</td><td>3</td><td>172</td></tr>
 <tr data-p="Swift"><td><a href="#bugs">Swift</a></td><td>149</td><td>51</td><td>18</td><td>12</td><td>98</td></tr>
@@ -138,7 +138,7 @@ footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
 <input id="q" type="search" placeholder="Search title, issue number or ID" aria-label="Search">
 <select id="fp" aria-label="Project"><option value="">All projects</option>
 <option value="Clang">Clang (491)</option>
-<option value="GCC">GCC (245)</option>
+<option value="GCC">GCC (251)</option>
 <option value="XLA">XLA (234)</option>
 <option value="LFortran">LFortran (195)</option>
 <option value="Swift">Swift (149)</option>
@@ -162,18 +162,42 @@ footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
 <option value="R">R (3)</option>
 </select>
 <select id="fs" aria-label="Status"><option value="">All statuses</option>
-<option value="reported">Reported (498)</option><option value="fixed">Fixed (261)</option><option value="confirmed">Confirmed (145)</option><option value="open">Open (92)</option><option value="unreported">Unreported (1404)</option>
+<option value="reported">Reported (498)</option><option value="fixed">Fixed (261)</option><option value="confirmed">Confirmed (145)</option><option value="open">Open (92)</option><option value="unreported">Unreported (1410)</option>
 </select>
-<span class="count" id="count">1,902 bugs</span>
+<span class="count" id="count">1,908 bugs</span>
 </div>
 <div class="list" id="list">
+<details class="bug" id="gcc-e2d06992" data-p="GCC" data-s="unreported" data-q="gcc  gcc-e2d06992 [14/15/16/17 regression] ice in lra_split_hard_reg_for, at lra-assigns.cc:1916 (unable to find a register to spill) {*lshrqi_exthi_1} with -ffixed-rax -ffixed-rbx" data-dir="data/unreported/gcc/e2d06992" data-files="{&quot;reproducer&quot;: &quot;reproducer.c&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="c">
+<summary><span class="st st-unreported">Unreported</span><span class="pj">GCC</span><span class="tt">[14/15/16/17 Regression] ICE in lra_split_hard_reg_for, at lra-assigns.cc:1916 (unable to find a register to spill) {*lshrqi_exthi_1} with -ffixed-rax -ffixed-rbx</span><span class="dt">2026-12-05</span></summary>
+<div class="det"><p class="meta"><span>Not reported yet</span><span>Found 2026-12-05</span><span>Files: <a href="data/unreported/gcc/e2d06992/reproducer.c">reproducer.c</a> · <a href="data/unreported/gcc/e2d06992/command.txt">command.txt</a> · <a href="data/unreported/gcc/e2d06992/output.txt">output.txt</a></span></p><div class="slot"></div></div>
+</details>
+<details class="bug" id="gcc-c28c2c18" data-p="GCC" data-s="unreported" data-q="gcc  gcc-c28c2c18 ice in int_mode_for_mode, at stor-layout.cc:408 with an in-out asm operand of incomplete type and constraint &quot;+t&quot;" data-dir="data/unreported/gcc/c28c2c18" data-files="{&quot;reproducer&quot;: &quot;reproducer.c&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="c">
+<summary><span class="st st-unreported">Unreported</span><span class="pj">GCC</span><span class="tt">ICE in int_mode_for_mode, at stor-layout.cc:408 with an in-out asm operand of incomplete type and constraint &quot;+T&quot;</span><span class="dt">2026-12-05</span></summary>
+<div class="det"><p class="meta"><span>Not reported yet</span><span>Found 2026-12-05</span><span>Files: <a href="data/unreported/gcc/c28c2c18/reproducer.c">reproducer.c</a> · <a href="data/unreported/gcc/c28c2c18/command.txt">command.txt</a> · <a href="data/unreported/gcc/c28c2c18/output.txt">output.txt</a></span></p><div class="slot"></div></div>
+</details>
 <details class="bug" id="swift-4db0de9e" data-p="Swift" data-s="unreported" data-q="swift  swift-4db0de9e [silgen] &quot;unhandled transform?&quot; unreachable in createvalueconversionthunk when upcasting a dictionary of closures keyed by a resilient type (-enable-library-evolution)" data-dir="data/unreported/swift/4db0de9e" data-files="{&quot;reproducer&quot;: &quot;reproducer.swift&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="swift">
 <summary><span class="st st-unreported">Unreported</span><span class="pj">Swift</span><span class="tt">[SILGen] &quot;Unhandled transform?&quot; UNREACHABLE in createValueConversionThunk when upcasting a Dictionary of closures keyed by a resilient type (-enable-library-evolution)</span><span class="dt">2026-12-04</span></summary>
 <div class="det"><p class="meta"><span>Not reported yet</span><span>Found 2026-12-04</span><span>Files: <a href="data/unreported/swift/4db0de9e/reproducer.swift">reproducer.swift</a> · <a href="data/unreported/swift/4db0de9e/command.txt">command.txt</a> · <a href="data/unreported/swift/4db0de9e/output.txt">output.txt</a></span></p><div class="slot"></div></div>
 </details>
+<details class="bug" id="gcc-a987aeb4" data-p="GCC" data-s="unreported" data-q="gcc  gcc-a987aeb4 [17 regression] ice: segmentation fault in print_expr_for_user with -fanalyzer drawing the out-of-bounds diagram for a memcpy size computed from a call result" data-dir="data/unreported/gcc/a987aeb4" data-files="{&quot;reproducer&quot;: &quot;reproducer.cc&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="cpp">
+<summary><span class="st st-unreported">Unreported</span><span class="pj">GCC</span><span class="tt">[17 Regression] ICE: Segmentation fault in print_expr_for_user with -fanalyzer drawing the out-of-bounds diagram for a memcpy size computed from a call result</span><span class="dt">2026-12-04</span></summary>
+<div class="det"><p class="meta"><span>Not reported yet</span><span>Found 2026-12-04</span><span>Files: <a href="data/unreported/gcc/a987aeb4/reproducer.cc">reproducer.cc</a> · <a href="data/unreported/gcc/a987aeb4/command.txt">command.txt</a> · <a href="data/unreported/gcc/a987aeb4/output.txt">output.txt</a></span></p><div class="slot"></div></div>
+</details>
+<details class="bug" id="gcc-9b927f07" data-p="GCC" data-s="unreported" data-q="gcc  gcc-9b927f07 [17 regression] ice in intersects_p, at analyzer/concrete-ranges.cc:184 with -fanalyzer and strncpy of 0 bytes from an offset string literal" data-dir="data/unreported/gcc/9b927f07" data-files="{&quot;reproducer&quot;: &quot;reproducer.cc&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="cpp">
+<summary><span class="st st-unreported">Unreported</span><span class="pj">GCC</span><span class="tt">[17 Regression] ICE in intersects_p, at analyzer/concrete-ranges.cc:184 with -fanalyzer and strncpy of 0 bytes from an offset string literal</span><span class="dt">2026-12-04</span></summary>
+<div class="det"><p class="meta"><span>Not reported yet</span><span>Found 2026-12-04</span><span>Files: <a href="data/unreported/gcc/9b927f07/reproducer.cc">reproducer.cc</a> · <a href="data/unreported/gcc/9b927f07/command.txt">command.txt</a> · <a href="data/unreported/gcc/9b927f07/output.txt">output.txt</a></span></p><div class="slot"></div></div>
+</details>
+<details class="bug" id="gcc-5d311031" data-p="GCC" data-s="unreported" data-q="gcc  gcc-5d311031 ice in tagged_types_tu_compatible_p, at c/c-typeck.cc:2146 with counted_by in an anonymous struct referring to a field of the enclosing struct" data-dir="data/unreported/gcc/5d311031" data-files="{&quot;reproducer&quot;: &quot;reproducer.c&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="c">
+<summary><span class="st st-unreported">Unreported</span><span class="pj">GCC</span><span class="tt">ICE in tagged_types_tu_compatible_p, at c/c-typeck.cc:2146 with counted_by in an anonymous struct referring to a field of the enclosing struct</span><span class="dt">2026-12-04</span></summary>
+<div class="det"><p class="meta"><span>Not reported yet</span><span>Found 2026-12-04</span><span>Files: <a href="data/unreported/gcc/5d311031/reproducer.c">reproducer.c</a> · <a href="data/unreported/gcc/5d311031/command.txt">command.txt</a> · <a href="data/unreported/gcc/5d311031/output.txt">output.txt</a></span></p><div class="slot"></div></div>
+</details>
 <details class="bug" id="gcc-4e5e18be" data-p="GCC" data-s="unreported" data-q="gcc  gcc-4e5e18be [17 regression] ice: tree check: expected none of record_type or union_type or qual_union_type or array_type, have record_type in const_binop, at fold-const.cc:1838 with -fanalyzer and __atomic_fetch_add on a struct member" data-dir="data/unreported/gcc/4e5e18be" data-files="{&quot;reproducer&quot;: &quot;reproducer.c&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="c">
 <summary><span class="st st-unreported">Unreported</span><span class="pj">GCC</span><span class="tt">[17 Regression] ICE: tree check: expected none of record_type or union_type or qual_union_type or array_type, have record_type in const_binop, at fold-const.cc:1838 with -fanalyzer and __atomic_fetch_add on a struct member</span><span class="dt">2026-12-04</span></summary>
 <div class="det"><p class="meta"><span>Not reported yet</span><span>Found 2026-12-04</span><span>Files: <a href="data/unreported/gcc/4e5e18be/reproducer.c">reproducer.c</a> · <a href="data/unreported/gcc/4e5e18be/command.txt">command.txt</a> · <a href="data/unreported/gcc/4e5e18be/output.txt">output.txt</a></span></p><div class="slot"></div></div>
+</details>
+<details class="bug" id="gcc-395b8ae0" data-p="GCC" data-s="unreported" data-q="gcc  gcc-395b8ae0 [17 regression] ice in get_bit_vector_from_svalue, at analyzer/symbolic-bit-vectors.cc:2621 with -fanalyzer and _setjmp on a void * buffer" data-dir="data/unreported/gcc/395b8ae0" data-files="{&quot;reproducer&quot;: &quot;reproducer.c&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="c">
+<summary><span class="st st-unreported">Unreported</span><span class="pj">GCC</span><span class="tt">[17 Regression] ICE in get_bit_vector_from_svalue, at analyzer/symbolic-bit-vectors.cc:2621 with -fanalyzer and _setjmp on a void * buffer</span><span class="dt">2026-12-04</span></summary>
+<div class="det"><p class="meta"><span>Not reported yet</span><span>Found 2026-12-04</span><span>Files: <a href="data/unreported/gcc/395b8ae0/reproducer.c">reproducer.c</a> · <a href="data/unreported/gcc/395b8ae0/command.txt">command.txt</a> · <a href="data/unreported/gcc/395b8ae0/output.txt">output.txt</a></span></p><div class="slot"></div></div>
 </details>
 <details class="bug" id="rust-ecd3c0f8" data-p="Rust" data-s="unreported" data-q="rust  rust-ecd3c0f8 ice: `should not be mangling partially substituted polymorphic instance` with `-cinstrument-coverage` when an impl header names an atpit whose hidden type is a closure from another generic impl" data-dir="data/unreported/rust/ecd3c0f8" data-files="{&quot;reproducer&quot;: &quot;reproducer.rs&quot;, &quot;command&quot;: &quot;command.txt&quot;, &quot;output&quot;: &quot;output.txt&quot;}" data-lang="rust">
 <summary><span class="st st-unreported">Unreported</span><span class="pj">Rust</span><span class="tt">ICE: `should not be mangling partially substituted polymorphic instance` with `-Cinstrument-coverage` when an impl header names an ATPIT whose hidden type is a closure from another generic impl</span><span class="dt">2026-12-03</span></summary>
@@ -7781,7 +7805,7 @@ footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
 
 <footer>
 <p><b>Fixed</b>: closed upstream as completed or resolved as fixed. <b>Confirmed</b>: acknowledged by a maintainer (label, assignee, linked pull request, or developer comment). <b>Open</b>: reported, no response yet. <b>Unreported</b>: not reported yet; deduplicated by crash signature (assertion, ICE location, sanitizer report or panic site) and not checked by hand, so some may already be known upstream.</p>
-<p>Updated 2026-12-04. Machine-readable lists: <a href="data/bugs.json">data/bugs.json</a>, <a href="data/unreported.json">data/unreported.json</a>.</p>
+<p>Updated 2026-12-05. Machine-readable lists: <a href="data/bugs.json">data/bugs.json</a>, <a href="data/unreported.json">data/unreported.json</a>.</p>
 </footer>
 </div>
 <script>

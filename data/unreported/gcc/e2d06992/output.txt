@@ -1,0 +1,33 @@
+t.c: In function 'foo':
+t.c:6:1: error: unable to find a register to spill
+    6 | }
+      | ^
+t.c:6:1: error: this is the insn:
+(insn 17 32 33 2 (parallel [
+            (set (zero_extract:HI (reg:HI 125)
+                    (const_int 8 [0x8])
+                    (const_int 8 [0x8]))
+                (subreg:HI (lshiftrt:QI (subreg:QI (zero_extract:HI (reg:HI 123 [orig:111 v ] [111])
+                                (const_int 8 [0x8])
+                                (const_int 8 [0x8])) 0)
+                        (reg:QI 124 [orig:117 _9 ] [117])) 0))
+            (clobber (reg:CC 17 flags))
+        ]) "t.c":5:12 1381 {*lshrqi_exthi_1}
+     (expr_list:REG_DEAD (reg:QI 124 [orig:117 _9 ] [117])
+        (expr_list:REG_DEAD (reg:HI 123 [orig:111 v ] [111])
+            (expr_list:REG_UNUSED (reg:CC 17 flags)
+                (nil)))))
+during RTL pass: reload
+t.c:6:1: internal compiler error: in lra_split_hard_reg_for, at lra-assigns.cc:1916
+0x2ca0bdb internal_error(char const*, ...)
+	gcc/diagnostic-global-context.cc:787
+0xcd27ea fancy_abort(char const*, int, char const*)
+	gcc/diagnostics/context.cc:1813
+0x94a55e _fatal_insn(char const*, rtx_def const*, char const*, int, char const*)
+	gcc/rtl-error.cc:108
+0x12b53b1 lra_split_hard_reg_for(bool)
+	gcc/lra-assigns.cc:1916
+0x12ae132 lra(_IO_FILE*, int)
+	gcc/lra.cc:2591
+0x12588f7 do_reload
+	gcc/ira.cc:6098

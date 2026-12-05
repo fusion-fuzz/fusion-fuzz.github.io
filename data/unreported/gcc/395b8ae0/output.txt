@@ -1,0 +1,23 @@
+during IPA pass: analyzer
+t.c: In function 'bar':
+t.c:5:3: internal compiler error: in get_bit_vector_from_svalue, at analyzer/symbolic-bit-vectors.cc:2621
+    5 |   _setjmp (d);
+      |   ^~~~~~~~~~~
+0x2ca0bdb internal_error(char const*, ...)
+	gcc/diagnostic-global-context.cc:787
+0xcd27ea fancy_abort(char const*, int, char const*)
+	gcc/diagnostics/context.cc:1813
+0xa2a8fb ana::symbolic::bit_vector_manager::get_bit_vector_from_svalue(ana::svalue const&)
+	gcc/analyzer/symbolic-bit-vectors.cc:2621
+0x1a0afb0 ana::region_model::set_value(ana::region const*, ana::svalue const*, ana::region_model_context*)
+	gcc/analyzer/region-model.cc:3975
+0x1a34975 ana::region_model::on_setjmp(gcall const&, ana::exploded_node const&, ana::superedge const&, ana::region_model_context*)
+	gcc/analyzer/setjmp-longjmp.cc:291
+0x19dddcf ana::setjmp_op::execute(ana::operation_context&) const
+	gcc/analyzer/ops.cc:1306
+0x19ba00f ana::exploded_graph::process_node(ana::exploded_node*)
+	gcc/analyzer/engine.cc:3692
+0x19ba502 ana::exploded_graph::process_worklist()
+	gcc/analyzer/engine.cc:3324
+0x19bcf95 ana::impl_run_checkers(ana::logger*)
+	gcc/analyzer/engine.cc:5074
